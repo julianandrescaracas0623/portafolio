@@ -47,7 +47,7 @@ export const profile = {
 	phone: '+573043432942',
 	phoneLabel: '+57 304 343 2942',
 	email: 'andrescaracas0623@gmail.com',
-	cv: '/CVs/JULIAN_ANDRES_CARACAS_CV.pdf',
+	cv: '/CVs/JULIAN_ANDRES_CARACAS.pdf',
 	/** Avatar ilustrado de "Sobre mí". */
 	avatar: '/images/avatar.webp',
 	avatarAlt: {
