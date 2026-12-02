@@ -2,20 +2,80 @@
 
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { useState } from 'react';
 
 import { useLanguage } from '@/components/language-provider';
-import { Architecture } from '@/components/site/architecture';
-import { ProjectHeader } from '@/components/site/header';
-import {
-	ArrowRight,
-	Callout,
-	Chips,
-	Flow,
-	Section,
-	SectionHead,
-} from '@/components/site/primitives';
-import { getNextProject, getProject } from '@/lib/constants';
+import { Flow } from '@/components/site/flow';
+import { ArrowRight, ArrowUpRight } from '@/components/site/icons';
+import { PageIndex, type IndexItem } from '@/components/site/page-index';
+import { Picker } from '@/components/site/picker';
+import { Chips, Comment, Facts, PageHead, Row, Section } from '@/components/site/primitives';
+import { ProjectGallery } from '@/components/site/project-gallery';
+import { ProjectSummary } from '@/components/site/project-summary';
+import { SiteFooter } from '@/components/site/site-footer';
+import { SiteHeader } from '@/components/site/site-header';
+import { getNextProject, getProject, type Architecture, type Decision } from '@/lib/constants';
+import type { LocalizedString } from '@/lib/i18n/types';
 import { localized } from '@/lib/i18n/utils';
+
+/** Columnas de la rejilla de 12 que ocupan los títulos de las decisiones. */
+const DECISION_COLUMNS = 5;
+
+/** Cada sección en la ruta del encabezado: `~/assetcontrol/stack`. El resumen es el propio proyecto. */
+const PATHS: Record<string, LocalizedString> = {
+	problema: { es: 'problema', en: 'problem' },
+	decisiones: { es: 'decisiones', en: 'decisions' },
+	flujo: { es: 'flujo', en: 'flow' },
+	arquitectura: { es: 'arquitectura', en: 'architecture' },
+	stack: { es: 'stack', en: 'stack' },
+	siguiente: { es: 'siguiente', en: 'next' },
+};
+
+/** Decisiones técnicas: los títulos a un lado y la explicación de la elegida al otro. */
+function Decisions({ items }: { items: Decision[] }) {
+	const { locale, t } = useLanguage();
+	const [open, setOpen] = useState<string | null>(items[0].n);
+
+	return (
+		<Picker
+			label={t.project.decisions}
+			tabs={DECISION_COLUMNS}
+			even
+			value={open}
+			onChange={setOpen}
+			items={items.map((decision) => ({
+				id: decision.n,
+				marker: decision.n,
+				title: localized(decision.title, locale),
+				content: <p className="max-w-prose lg:pt-2 lg:text-lg">{localized(decision.body, locale)}</p>,
+			}))}
+		/>
+	);
+}
+
+/** Las capas del proyecto con la misma ruta de la portada, y las piezas de cada una debajo. */
+function ArchitectureMap({ architecture }: { architecture: Architecture }) {
+	const { locale } = useLanguage();
+
+	return (
+		<Flow
+			large
+			steps={architecture.layers.map((layer) => ({
+				title: localized(layer.label, locale),
+				detail: (
+					<ul role="list" className="m-0 mt-4 grid list-none gap-3 p-0">
+						{layer.parts.map((part) => (
+							<li key={part.name.es} className="card p-4">
+								<p className="font-medium">{localized(part.name, locale)}</p>
+								<p className="mt-1 text-sm text-muted">{localized(part.detail, locale)}</p>
+							</li>
+						))}
+					</ul>
+				),
+			}))}
+		/>
+	);
+}
 
 export function ProjectDetail({ slug }: { slug: string }) {
 	const { locale, t } = useLanguage();
@@ -25,159 +85,140 @@ export function ProjectDetail({ slug }: { slug: string }) {
 		notFound();
 	}
 
-	const next = getNextProject(slug);
+	const { architecture, links } = project;
+
+	// El índice usa los mismos títulos que las secciones.
+	const entry = (id: string, label: string): IndexItem => ({ id, label, path: PATHS[id]?.[locale] });
+	const toc = [
+		entry('resumen', t.project.overview),
+		entry('problema', t.project.problem),
+		entry('decisiones', t.project.decisions),
+		entry('flujo', t.project.flow),
+		...(architecture ? [entry('arquitectura', t.project.architecture)] : []),
+		entry('stack', t.project.stack),
+		entry('siguiente', t.project.next),
+	];
+
+	/** El primer enlace es el botón principal; los demás, secundarios. */
+	const actions = [
+		{ href: links.live, label: t.common.viewLive },
+		{ href: links.repo, label: t.common.viewCode },
+		{ href: links.presentation, label: t.common.viewPresentation },
+	].filter((action) => action.href);
 
 	return (
 		<>
-			<ProjectHeader />
+			<SiteHeader project={{ slug: project.slug, toc }} />
 
-			<main>
-				<section className="py-16">
-					<div className="wrap-narrow">
-						<p className="mono mb-[18px]">
-							{t.project.crumb} / {localized(project.name, locale)}
-						</p>
-						<h1 className="display text-[clamp(2.25rem,7vw,3.75rem)] leading-[1.02]">
-							{localized(project.name, locale)}
-						</h1>
-						<p className="mt-[22px] max-w-[720px] text-[20px]">
-							{localized(project.lead, locale)}
-						</p>
+			<div className="shell">
+				<main id="contenido">
+					<section id="resumen" className="wrap grid gap-10 pb-16 pt-12 sm:pb-20 sm:pt-16 lg:gap-12 lg:pb-24">
+						<PageHead
+							top={
+								<Comment text={`${localized(project.tagline, locale)} · ${localized(project.meta.year, locale)}`} />
+							}
+							title={localized(project.name, locale)}
+							project
+							text={localized(project.lead, locale)}
+							actions={
+								actions.length > 0
+									? actions.map((action, index) => (
+											<a
+												key={action.href}
+												href={action.href}
+												target="_blank"
+												rel="noreferrer"
+												className={index === 0 ? 'btn btn-solid' : 'btn btn-ghost'}
+											>
+												{action.label}
+												{index === 0 ? <ArrowUpRight /> : null}
+												<span className="sr-only">{t.common.newTab}</span>
+											</a>
+										))
+									: null
+							}
+						/>
 
-						<div className="mt-[30px] flex flex-wrap gap-3">
-							{project.links.live ? (
-								<a href={project.links.live} target="_blank" rel="noreferrer" className="btn btn-solid">
-									{t.common.viewLive}
-								</a>
-							) : null}
-							{project.links.repo ? (
-								<a
-									href={project.links.repo}
-									target="_blank"
-									rel="noreferrer"
-									className={`btn ${project.links.live ? 'btn-ghost' : 'btn-solid'}`}
-								>
-									{t.common.viewCode}
-								</a>
-							) : null}
-						</div>
+						{project.media.length > 0 ? <ProjectGallery items={project.media} /> : null}
 
-						<dl className="mt-11 grid grid-cols-1 border-l border-t border-ink sm:grid-cols-2 lg:grid-cols-4">
-							{[
-								{ k: localized(project.meta.clientLabel, locale), v: localized(project.meta.client, locale) },
-								{ k: t.project.role, v: localized(project.meta.role, locale) },
-								{ k: t.project.status, v: localized(project.meta.status, locale) },
-								{ k: t.project.year, v: localized(project.meta.year, locale) },
-							].map((field) => (
-								<div key={field.k} className="border-b border-r border-ink px-[17px] py-[15px]">
-									<dt className="mono mb-[5px]">{field.k}</dt>
-									<dd className="m-0 text-[15px]">{field.v}</dd>
-								</div>
-							))}
-						</dl>
-					</div>
-				</section>
+						<Facts
+							items={[
+								{
+									label: localized(project.meta.clientLabel, locale),
+									value: localized(project.meta.client, locale),
+								},
+								{ label: t.project.role, value: localized(project.meta.role, locale) },
+								{ label: t.project.status, value: localized(project.meta.status, locale) },
+								{ label: t.project.deploy, value: localized(project.meta.deploy, locale) },
+							]}
+						/>
+					</section>
 
-				<Section narrow>
-					<div className="grid gap-10 md:grid-cols-2">
-						<div>
-							<h2 className="display text-[28px]">{t.project.problem}</h2>
-							<p className="mt-4">{localized(project.problem, locale)}</p>
-							<div className="mt-[22px]">
-								<Callout>
-									<b>{localized(project.principleTitle, locale)}</b>
-									<br />
-									{localized(project.principleBody, locale)}
-								</Callout>
+					<div className="band border-t border-line">
+						<div className="wrap case">
+							<div className="min-w-0">
+								<Section nested id="problema" title={t.project.problem}>
+									<Row label={t.project.context}>
+										<p className="max-w-prose">{localized(project.problem, locale)}</p>
+									</Row>
+									<Row label={t.project.principle}>
+										<p className="statement max-w-3xl">{localized(project.principleTitle, locale)}</p>
+										<p className="mt-4 max-w-prose">{localized(project.principleBody, locale)}</p>
+									</Row>
+									<Row label={t.project.goal}>
+										<p className="max-w-prose">{localized(project.goal, locale)}</p>
+										<ol role="list" className="list-numbered mt-8 max-w-prose">
+											{project.criteria.map((item) => (
+												<li key={item.es}>{localized(item, locale)}</li>
+											))}
+										</ol>
+									</Row>
+								</Section>
+
+								<Section nested id="decisiones" title={t.project.decisions} lead={localized(project.decisionsNote, locale)}>
+									<Decisions items={project.decisions} />
+								</Section>
+
+								<Section nested id="flujo" title={t.project.flow}>
+									<Flow steps={project.flow.map((step) => ({ title: localized(step, locale) }))} />
+									<p className="mt-10 max-w-prose lg:mt-12">{localized(project.flowNote, locale)}</p>
+								</Section>
+
+								{architecture ? (
+									<Section nested id="arquitectura" title={t.project.architecture} lead={localized(architecture.note, locale)}>
+										<ArchitectureMap architecture={architecture} />
+									</Section>
+								) : null}
+
+								<Section nested id="stack" title={t.project.stack}>
+									{project.stack.map((group) => (
+										<Row key={group.label.es} label={localized(group.label, locale)}>
+											<Chips items={group.items} large />
+										</Row>
+									))}
+								</Section>
 							</div>
-						</div>
 
-						<div>
-							<h2 className="display text-[28px]">{t.project.goal}</h2>
-							<p className="mt-4">{localized(project.goal, locale)}</p>
-							<ul className="mt-4 list-disc pl-[19px]">
-								{project.criteria.map((item) => (
-									<li key={item.es} className="mb-[7px]">
-										{localized(item, locale)}
-									</li>
-								))}
-							</ul>
+							<PageIndex name={localized(project.shortName ?? project.name, locale)} items={toc} />
 						</div>
 					</div>
-				</Section>
 
-				<Section narrow>
-					<h2 className="display text-[28px]">{t.project.decisions}</h2>
-					<p className="mono mb-6 mt-[10px] text-[14px] normal-case tracking-normal">
-						{localized(project.decisionsNote, locale)}
-					</p>
-					<ol className="m-0 list-none border-t border-ink p-0">
-						{project.decisions.map((decision) => (
-							<li
-								key={decision.n}
-								className="grid gap-[18px] border-b border-ink py-5 sm:grid-cols-[48px_1fr]"
-							>
-								<span className="mono text-accent-ink">{decision.n}</span>
-								<div>
-									<h3 className="display text-[19px]">{localized(decision.title, locale)}</h3>
-									<p className="mt-[7px] text-[16px]">{localized(decision.body, locale)}</p>
-								</div>
-							</li>
-						))}
-					</ol>
-				</Section>
-
-				<Section narrow>
-					<h2 className="display text-[28px]">{t.project.flow}</h2>
-					<div className="mt-[22px]">
-						<Flow steps={project.flow.map((step) => localized(step, locale))} />
-					</div>
-					<p className="mt-6 max-w-[760px]">{localized(project.flowNote, locale)}</p>
-
-					{project.hasArchitecture ? (
-						<div className="mt-9">
-							<Architecture />
+					<Section id="siguiente" title={t.project.next}>
+						<div className="card transition-colors hover:border-accent">
+							<ProjectSummary project={getNextProject(slug)} stretched />
 						</div>
-					) : null}
-				</Section>
-
-				<Section narrow>
-					<h2 className="display text-[28px]">{t.project.stack}</h2>
-					<div className="mt-[22px] grid gap-5">
-						{project.stack.map((group) => (
-							<div key={group.label.es}>
-								<p className="mono mb-[10px]">{localized(group.label, locale)}</p>
-								<Chips items={group.items} />
-							</div>
-						))}
-					</div>
-					<div className="mt-7">
-						<Callout>{localized(project.pending, locale)}</Callout>
-					</div>
-				</Section>
-
-				<Section narrow>
-					<div className="flex flex-wrap items-center justify-between gap-5">
-						<div>
-							<p className="mono mb-[7px]">{t.project.next}</p>
-							<h2 className="display text-[26px]">{localized(next.name, locale)}</h2>
+						<div className="mt-10 flex flex-wrap items-center justify-between gap-6 lg:mt-12">
+							<p className="statement">{t.project.close}</p>
+							<Link href="/#contacto" className="btn btn-ghost">
+								{t.nav.contact}
+								<ArrowRight />
+							</Link>
 						</div>
-						<Link href={`/projects/${next.slug}`} className="btn btn-solid">
-							{t.common.viewProject}
-							<ArrowRight />
-						</Link>
-					</div>
-				</Section>
+					</Section>
+				</main>
 
-				<section className="bg-ink py-14 text-cream">
-					<div className="wrap-narrow flex flex-wrap items-center justify-between gap-5">
-						<p className="m-0 text-[19px]">{t.project.close}</p>
-						<Link href="/#contacto" className="btn border-cream bg-cream text-ink hover:bg-accent">
-							{t.nav.contact}
-						</Link>
-					</div>
-				</section>
-			</main>
+				<SiteFooter />
+			</div>
 		</>
 	);
 }

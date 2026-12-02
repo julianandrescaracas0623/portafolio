@@ -14,8 +14,8 @@ export function LanguageToggle() {
 				type="button"
 				onClick={() => setLocale(value)}
 				aria-pressed={active}
-				className={`min-h-[34px] px-[11px] py-[7px] font-mono text-[12px] tracking-[0.06em] transition-colors ${
-					active ? 'bg-ink text-cream' : 'bg-transparent text-ink hover:bg-accent'
+				className={`h-full flex-1 rounded-sm px-2.5 font-mono text-sm transition-colors ${
+					active ? 'bg-line text-fg' : 'text-muted hover:text-accent'
 				}`}
 			>
 				{label}
@@ -24,7 +24,7 @@ export function LanguageToggle() {
 	};
 
 	return (
-		<div role="group" aria-label={t.nav.language} className="flex border border-ink">
+		<div role="group" aria-label={t.nav.language} className="flex h-10 flex-1 rounded-sm border border-line bg-surface p-1">
 			{option('es', 'ES')}
 			{option('en', 'EN')}
 		</div>

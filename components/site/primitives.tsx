@@ -1,98 +1,167 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 
-export function ArrowRight({ className = 'h-[15px] w-[15px]' }: { className?: string }) {
+import { useLanguage } from '@/components/language-provider';
+import { TechIcon } from '@/components/site/tech-icon';
+import type { Term } from '@/lib/constants';
+import { term } from '@/lib/i18n/utils';
+import { cn } from '@/lib/utils';
+
+/** Curva común de las animaciones de `motion`; en CSS es `--ease`. */
+export const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
+/** Lo que tarda la línea de la ruta en cruzar un tramo; en CSS es `--step`. */
+export const STEP_MS = 220;
+
+/**
+ * Datos separados por ` · `. La línea solo se corta entre un dato y el siguiente, con el punto al
+ * final: un dato solo se parte si no cabe entero en una línea.
+ */
+export function Parts({ text }: { text: string }) {
+	const parts = text.split(' · ');
 	return (
-		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true" className={className}>
-			<path d="M5 12h14M13 6l6 6-6 6" />
-		</svg>
+		<>
+			{parts.map((part, index) => (
+				<Fragment key={part}>
+					<span className="inline-block">{index < parts.length - 1 ? `${part} ·` : part}</span>{' '}
+				</Fragment>
+			))}
+		</>
 	);
 }
 
-export function ArrowLeft({ className = 'h-[15px] w-[15px]' }: { className?: string }) {
+/** Texto entre marcas de comentario de código, que los lectores de pantalla no leen. */
+export function Comment({ text }: { text: string }) {
 	return (
-		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true" className={className}>
-			<path d="M19 12H5M11 18l-6-6 6-6" />
-		</svg>
+		<p className="label">
+			<span aria-hidden="true">{'/* '}</span>
+			<Parts text={text} />
+			<span aria-hidden="true">{'*/'}</span>
+		</p>
 	);
 }
 
-export function Chevron() {
-	return (
-		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true" className="h-4 w-4 text-ink-mute">
-			<path d="M9 6l6 6-6 6" />
-		</svg>
-	);
-}
-
-/** Encabezado de sección: título a la izquierda, contenido a la derecha. */
-export function SectionHead({ title, meta }: { title: string; meta?: string }) {
-	return (
-		<div className="mb-7 flex flex-wrap items-baseline justify-between gap-4">
-			<h2 className="display text-[clamp(1.75rem,4vw,2.125rem)]">{title}</h2>
-			{meta ? <span className="mono">{meta}</span> : null}
-		</div>
-	);
-}
-
-export function Section({
-	id,
-	children,
-	className = '',
-	narrow = false,
+/**
+ * Cabecera de una página: una línea de arriba, título, texto y acciones. La usan el inicio, los
+ * proyectos y la página 404. Es un contenedor: los títulos se miden con el ancho del contenido
+ * (`cqw`).
+ */
+export function PageHead({
+	top,
+	title,
+	project = false,
+	role,
+	headline,
+	text,
+	actions,
 }: {
-	id?: string;
-	children: ReactNode;
-	className?: string;
-	narrow?: boolean;
+	/** Lo que va sobre el título: un `Comment` o, en el inicio, el comando. */
+	top: ReactNode;
+	title: string;
+	/** `true` si el título es el nombre de un proyecto. */
+	project?: boolean;
+	role?: ReactNode;
+	headline?: string;
+	text: string;
+	actions?: ReactNode;
 }) {
 	return (
-		<section id={id} className={`border-t border-ink py-14 sm:py-16 ${className}`}>
-			<div className={narrow ? 'wrap-narrow' : 'wrap'}>{children}</div>
+		<header className="[container-type:inline-size]">
+			{top}
+			<h1 className={cn('title-1 mt-4', project && 'project-name')}>{title}</h1>
+			{role}
+			{headline ? <p className="headline mt-5 text-muted">{headline}</p> : null}
+			<div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+				<p className="max-w-prose text-lg">{text}</p>
+				{actions ? <div className="flex flex-wrap gap-3 lg:max-w-sm lg:justify-end">{actions}</div> : null}
+			</div>
+		</header>
+	);
+}
+
+/** Sección con línea arriba. Todas tienen el mismo título, los mismos márgenes y el mismo ancho. */
+export function Section({
+	id,
+	title,
+	lead,
+	band = false,
+	nested = false,
+	children,
+}: {
+	id?: string;
+	title?: string;
+	lead?: string;
+	/** `true` si va sobre una franja. */
+	band?: boolean;
+	/** `true` si va dentro de una columna, que ya pone el ancho y la primera línea. */
+	nested?: boolean;
+	children: ReactNode;
+}) {
+	return (
+		<section
+			id={id}
+			className={cn('border-t border-line py-16 sm:py-20 lg:py-24', band && 'band', nested && 'first:border-t-0')}
+		>
+			<div className={nested ? undefined : 'wrap'}>
+				{title ? (
+					<header className="mb-10 lg:mb-12">
+						<h2 className="title-2 max-w-4xl">{title}</h2>
+						{lead ? <p className="mt-4 max-w-prose text-lg text-muted [text-wrap:balance]">{lead}</p> : null}
+					</header>
+				) : null}
+				{children}
+			</div>
 		</section>
 	);
 }
 
-/** Dos columnas: etiqueta fija a la izquierda, contenido a la derecha. */
-export function LabelledRow({ title, children }: { title: string; children: ReactNode }) {
+/** Fila con un nombre a la izquierda y el contenido a la derecha. */
+export function Row({ label, children }: { label: string; children: ReactNode }) {
 	return (
-		<div className="grid gap-7 md:grid-cols-[230px_1fr] md:gap-12">
-			<h2 className="display text-[clamp(1.75rem,4vw,2.125rem)]">{title}</h2>
-			<div className="min-w-0">{children}</div>
+		<div className="row">
+			<h3 className="label lg:col-span-3">{label}</h3>
+			<div className="min-w-0 lg:col-span-9">{children}</div>
 		</div>
 	);
 }
 
-export function Chips({ items }: { items: string[] }) {
+/** Datos cortos en columnas: nombre del campo y valor. */
+export function Facts({ items }: { items: { label: string; value: ReactNode }[] }) {
 	return (
-		<div className="flex flex-wrap gap-[7px]">
+		<dl className="m-0 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
 			{items.map((item) => (
-				<span key={item} className="tag">
-					{item}
-				</span>
+				<div key={item.label} className="border-t border-line pt-4">
+					<dt className="label">{item.label}</dt>
+					<dd className="m-0 mt-1">
+						{typeof item.value === 'string' ? <Parts text={item.value} /> : item.value}
+					</dd>
+				</div>
 			))}
-		</div>
+		</dl>
 	);
 }
 
-export function Flow({ steps }: { steps: string[] }) {
+/** Etiquetas con su icono: tecnologías, herramientas o habilidades. */
+export function Chips({
+	items,
+	large = false,
+	className,
+}: {
+	items: Term[];
+	/** Para el stack de un proyecto: más grandes y todas con icono. */
+	large?: boolean;
+	className?: string;
+}) {
+	const { locale } = useLanguage();
 	return (
-		<div className="flex flex-wrap items-center gap-[10px]">
-			{steps.map((step, index) => (
-				<span key={step} className="flex items-center gap-[10px]">
-					{index > 0 ? <Chevron /> : null}
-					<span className="flow-step">{step}</span>
-				</span>
+		<ul role="list" className={cn('m-0 flex list-none flex-wrap gap-2 p-0', className)}>
+			{items.map((item) => (
+				<li key={term(item, 'es')} className={cn('tag', large && 'tag-lg')}>
+					<TechIcon name={item} required={large} className={large ? 'h-5 w-5' : 'h-3.5 w-3.5'} />
+					{term(item, locale)}
+				</li>
 			))}
-		</div>
-	);
-}
-
-export function Callout({ children }: { children: ReactNode }) {
-	return (
-		<div className="border-l-[3px] border-accent bg-cream-deep px-[17px] py-[15px] text-[15px]">
-			{children}
-		</div>
+		</ul>
 	);
 }
