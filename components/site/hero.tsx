@@ -1,61 +1,60 @@
 'use client';
 
+import { useState } from 'react';
+
 import { useLanguage } from '@/components/language-provider';
-import { NodeMap } from '@/components/site/node-map';
-import { ArrowRight } from '@/components/site/primitives';
-import { profile } from '@/lib/constants';
-import { localized } from '@/lib/i18n/utils';
+import { ArrowRight } from '@/components/site/icons';
+import { PageHead } from '@/components/site/primitives';
+import { RoleLine } from '@/components/site/role-line';
+import { Route } from '@/components/site/route';
+import { Typed } from '@/components/site/typed';
+import { profile, type RouteLayer } from '@/lib/constants';
+import { localized, toSlug } from '@/lib/i18n/utils';
 import { getAssetUrl } from '@/lib/public-url';
 
+/** Cuándo empieza a escribirse cada línea al cargar, en milisegundos: el cargo, tras el comando. */
+const COMMAND_DELAY = 300;
+const ROLE_DELAY = 900;
+
+/**
+ * Inicio: quién es y qué hace, a todo el ancho, y la ruta con las pruebas debajo. Al cargar se
+ * escriben el comando y el cargo, que después alterna con los enfoques. Al elegir una capa de la
+ * ruta, se escribe su comando.
+ */
 export function Hero() {
 	const { locale, t } = useLanguage();
+	const [layer, setLayer] = useState<RouteLayer | null>(null);
+	const command = layer ? `cd ${t.hero.folder}/${toSlug(localized(layer.label, locale))}` : 'whoami';
 
 	return (
-		<section id="inicio" className="py-16 sm:py-[74px]">
-			<div className="wrap grid items-start gap-12 lg:grid-cols-[1.1fr_0.85fr]">
-				<div>
-					<p className="mono mb-5 flex items-center gap-[9px]">
-						<span aria-hidden="true" className="inline-block h-[9px] w-[9px] bg-accent" />
-						{localized(profile.status, locale)}
-					</p>
+		<section id="inicio" className="grid-bg">
+			<div className="wrap flex flex-col justify-center gap-10 pb-16 pt-10 lg:min-h-[min(calc(100vh-var(--bar)),980px)]">
+				<PageHead
+					top={
+						<p aria-hidden="true" className="label flex whitespace-pre">
+							<span className="hidden sm:inline">{t.hero.prompt}:</span>
+							{'~$ '}
+							<Typed key={locale} text={command} intro delay={COMMAND_DELAY} brief />
+						</p>
+					}
+					title={profile.fullName}
+					role={<RoleLine key={locale} delay={ROLE_DELAY} />}
+					headline={localized(profile.headline, locale)}
+					text={localized(profile.bio, locale)}
+					actions={
+						<>
+							<a href="#proyectos" className="btn btn-solid">
+								{t.common.viewProjects}
+								<ArrowRight />
+							</a>
+							<a href={getAssetUrl(profile.cv)} download className="btn btn-ghost">
+								{t.common.downloadCv}
+							</a>
+						</>
+					}
+				/>
 
-					<h1 className="display text-[clamp(2.5rem,8vw,4.125rem)] leading-[1.02]">
-						{profile.fullName}
-					</h1>
-
-					<p className="mt-[18px] max-w-[620px] font-display text-[clamp(1.125rem,3vw,1.375rem)] font-medium leading-[1.3] tracking-[-0.01em]">
-						{localized(profile.role, locale)}
-					</p>
-
-					<p className="mt-5 max-w-[600px] text-[18px] text-ink-soft">
-						{localized(profile.bio, locale)}
-					</p>
-
-					<div className="mt-8 flex flex-wrap gap-3">
-						<a href="#proyectos" className="btn btn-solid">
-							{t.common.viewProjects}
-							<ArrowRight />
-						</a>
-						<a href={getAssetUrl(profile.cv)} download className="btn btn-ghost">
-							{t.common.downloadCv}
-						</a>
-						<a
-							href="https://github.com/julianandrescaracas0623"
-							className="btn btn-ghost"
-							target="_blank"
-							rel="noreferrer"
-						>
-							GitHub
-						</a>
-					</div>
-				</div>
-
-				<div>
-					<NodeMap />
-					<p className="mono mt-[18px] text-[13px] normal-case leading-[1.65] tracking-normal">
-						{localized(profile.summaryLine, locale)}
-					</p>
-				</div>
+				<Route onSelect={setLayer} />
 			</div>
 		</section>
 	);

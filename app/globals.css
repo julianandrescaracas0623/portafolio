@@ -3,19 +3,77 @@
 @tailwind utilities;
 
 @layer base {
+	/*
+	 * Colores. Oscuro es el tema de la primera visita. `data-theme` también sirve en un elemento
+	 * suelto: la escena de "Sobre mí" y el visor de capturas son oscuros en los dos temas.
+	 *
+	 * El color principal de cada tema llega ya ajustado desde `lib/accent.ts`. Todo lo demás es
+	 * un gris con un toque de ese color, así que la paleta completa cambia con él. Con cualquier
+	 * color, el texto queda por encima de 5,5:1; si cambias una mezcla, vuelve a medirlo.
+	 */
+	:root,
+	[data-theme='dark'] {
+		--accent: var(--accent-dark);
+		/* Texto sobre el color principal. */
+		--on-accent: var(--on-accent-dark);
+		--page: color-mix(in oklab, var(--accent) 2%, #0b0c0b);
+		--panel: color-mix(in oklab, var(--accent) 3.5%, #151615);
+		--bg: var(--page);
+		--surface: var(--panel);
+		--line: color-mix(in oklab, var(--accent) 8%, #3a3c3a);
+		--fg: color-mix(in oklab, var(--accent) 2%, #f5f6f5);
+		--muted: color-mix(in oklab, var(--accent) 8%, #c4c7c4);
+		--soft: color-mix(in oklab, var(--accent) 40%, #b4b7b4);
+		color-scheme: dark;
+	}
+
+	[data-theme='light'] {
+		--accent: var(--accent-light);
+		--on-accent: var(--on-accent-light);
+		--page: color-mix(in oklab, var(--accent) 4%, #eff2f0);
+		--panel: #ffffff;
+		--bg: var(--page);
+		--surface: var(--panel);
+		--line: color-mix(in oklab, var(--accent) 14%, #b3b8b4);
+		--fg: color-mix(in oklab, var(--accent) 8%, #101311);
+		--muted: color-mix(in oklab, var(--accent) 14%, #3c423e);
+		--soft: color-mix(in oklab, var(--accent) 60%, #2a302c);
+		color-scheme: light;
+	}
+
 	:root {
-		--cream: #f5f2ec;
-		--cream-deep: #ede9e0;
-		--ink: #16181d;
-		--ink-soft: #3a3f47;
-		--ink-mute: #4a4f58;
-		--accent: #e8a33d;
-		--accent-ink: #8a5a12;
+		/* Alto del encabezado, con su línea: lo único que queda fijo arriba. */
+		--bar: 56px;
+		/* Lo que tarda en escribirse una letra; en `typed.tsx` es `TYPE_MS`. */
+		--type: 45ms;
+		/* Curva común de los movimientos; en `motion` es `EASE_OUT`. */
+		--ease: cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	@media (min-width: 1024px) {
+		:root {
+			--bar: 64px;
+		}
 	}
 
 	html {
 		scroll-behavior: smooth;
-		scroll-padding-top: 5rem;
+		/* 1 px menos: la línea de la sección queda debajo del encabezado y no se ve doble. */
+		scroll-padding-top: calc(var(--bar) - 1px);
+	}
+
+	/*
+	 * Sin barra de scroll en la página ni en el menú del teléfono. Los dos se desplazan
+	 * igual con la rueda, el teclado o el dedo. La segunda regla es para Safari anterior a 18.2.
+	 */
+	html,
+	dialog.dialog-menu {
+		scrollbar-width: none;
+	}
+
+	html::-webkit-scrollbar,
+	dialog.dialog-menu::-webkit-scrollbar {
+		display: none;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -26,172 +84,1279 @@
 		*::before,
 		*::after {
 			animation-duration: 0.01ms !important;
+			animation-delay: 0ms !important;
 			animation-iteration-count: 1 !important;
 			transition-duration: 0.01ms !important;
+			transition-delay: 0ms !important;
 		}
 	}
 
 	body {
-		@apply bg-cream text-ink font-sans antialiased;
+		@apply bg-canvas font-sans text-base text-fg antialiased;
 		overflow-x: clip;
-		font-feature-settings: 'rlig' 1, 'calt' 1;
+	}
+
+	/* Evita que un párrafo termine con una palabra suelta. */
+	p {
+		text-wrap: pretty;
 	}
 
 	::selection {
 		background: var(--accent);
-		color: var(--ink);
+		color: var(--on-accent);
 	}
 
 	:focus-visible {
-		outline: 3px solid var(--ink);
+		outline: 2px solid var(--accent);
 		outline-offset: 3px;
+	}
+
+	/* Con un diálogo modal abierto, la página de fondo no se desplaza. */
+	html:has(dialog[open]) {
+		overflow: hidden;
+	}
+
+	/* Cambio de tema: fundido corto entre un tema y otro. */
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation-duration: 250ms;
 	}
 }
 
 @layer components {
+	/* Estructura --------------------------------------------------------- */
+
+	/* Contenido de la página, debajo del encabezado fijo. */
+	.shell {
+		padding-top: var(--bar);
+	}
+
+	/*
+	 * Franja: intercambia los dos tonos. Su fondo es el de los paneles, y lo que lleva dentro usa
+	 * el de la página. Separa el texto largo del resto y da ritmo en los dos temas.
+	 */
+	.band {
+		--bg: var(--panel);
+		--surface: var(--page);
+		background: var(--bg);
+	}
+
 	.wrap {
-		@apply mx-auto w-full max-w-[1180px] px-5 sm:px-8 lg:px-11;
+		@apply mx-auto w-full max-w-[1352px] px-5 sm:px-8 xl:px-14;
 	}
 
-	.wrap-narrow {
-		@apply mx-auto w-full max-w-[1000px] px-5 sm:px-8 lg:px-11;
+	/* La única rejilla del sitio: 12 columnas desde `lg` y una columna antes. */
+	.grid-12 {
+		@apply grid gap-x-8 gap-y-5 lg:grid-cols-12;
 	}
 
-	.mono {
-		@apply font-mono text-[12px] uppercase tracking-[0.08em] text-ink-mute;
+	/* Fila con línea arriba: dato a la izquierda y contenido a la derecha. */
+	.row {
+		@apply grid gap-x-8 gap-y-5 border-t border-line py-8 lg:grid-cols-12 lg:py-10;
 	}
 
-	.display {
-		@apply font-display font-bold tracking-[-0.02em];
+	/* Columna que se queda a la vista, bajo el encabezado, mientras se lee la de al lado. */
+	.sticky-col {
+		@apply lg:sticky lg:self-start;
+		top: calc(var(--bar) + 40px);
 	}
 
-	.tag {
-		@apply inline-block border border-ink px-[9px] py-1 font-mono text-[12px] leading-5;
+	/* Texto ---------------------------------------------------------------- */
+
+	.title-1,
+	.headline,
+	.title-2,
+	.title-3,
+	.statement {
+		text-wrap: balance;
 	}
+
+	.title-1,
+	.headline,
+	.title-2 {
+		@apply font-bold tracking-[-0.03em];
+	}
+
+	.title-3,
+	.statement {
+		@apply font-medium tracking-[-0.015em];
+	}
+
+	/* Título de la página. Se mide con el ancho del contenido, no con el de la ventana. */
+	.title-1 {
+		font-size: clamp(2.375rem, 7cqw, 4.5rem);
+		line-height: 1.05;
+	}
+
+	/* Cargo, bajo el nombre. La frase más larga, con el «>», cabe en una línea en cualquier ancho. */
+	.role {
+		@apply flex items-center whitespace-nowrap font-mono font-medium text-accent;
+		gap: 1ch;
+		font-size: clamp(1rem, 5.6cqw, 1.5rem);
+		line-height: 1.4;
+		/* Con el texto borrado la línea mide lo mismo: lo de abajo no se mueve. */
+		min-height: 1.4em;
+	}
+
+	/* El «>» del cargo, que lo pausa: ocupa una letra, pero se puede pulsar en 28 px. */
+	.role-toggle {
+		@apply flex items-center justify-center rounded-sm transition-colors hover:text-fg;
+		width: 28px;
+		height: 28px;
+		margin-inline: calc((1ch - 28px) / 2);
+	}
+
+	/* Frase del inicio, bajo el cargo. */
+	.headline {
+		font-size: clamp(1.5rem, 3.5cqw, 2.625rem);
+		line-height: 1.15;
+	}
+
+	/* Título de una sección. */
+	.title-2 {
+		font-size: clamp(2rem, 4vw, 3rem);
+		line-height: 1.1;
+	}
+
+	/* Título de un elemento: puesto, estudio, capa o proyecto. */
+	.title-3 {
+		font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+		line-height: 1.3;
+	}
+
+	/* Párrafo destacado. */
+	.statement {
+		font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+		line-height: 1.4;
+	}
+
+	/* El nombre de un proyecto va siempre en la fuente de código, del tamaño que sea. */
+	.project-name {
+		@apply font-mono font-medium tracking-[-0.04em];
+	}
+
+	/* Datos: fechas, nombres de campo, contadores y comentarios. Van en el tono suave del color. */
+	.label {
+		@apply font-mono text-sm text-soft;
+	}
+
+	/* Enlace del encabezado. El activo va en el color principal, con una línea que crece debajo. */
+	.nav-link {
+		@apply relative flex h-full items-center whitespace-nowrap font-mono text-sm text-muted
+		       transition-colors hover:text-fg;
+	}
+
+	.nav-link::after {
+		@apply absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-accent;
+		content: '';
+		transition: transform 0.3s var(--ease);
+	}
+
+	.nav-link[aria-current] {
+		@apply text-accent;
+	}
+
+	.nav-link[aria-current]::after {
+		@apply scale-x-100;
+	}
+
+	.link {
+		@apply underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
+	}
+
+	/* Lista con viñetas. */
+	.list {
+		@apply m-0 grid list-none gap-3 p-0;
+	}
+
+	.list > li {
+		@apply relative pl-6;
+	}
+
+	.list > li::before {
+		@apply absolute left-0 top-3 h-px w-3 bg-accent;
+		content: '';
+	}
+
+	/* Lista numerada: 01, 02, 03… */
+	.list-numbered {
+		@apply m-0 grid list-none gap-5 p-0;
+		counter-reset: item;
+	}
+
+	.list-numbered > li {
+		@apply relative pl-12;
+		counter-increment: item;
+	}
+
+	.list-numbered > li::before {
+		@apply absolute left-0 top-px font-mono text-sm leading-6 text-accent;
+		content: counter(item, decimal-leading-zero);
+	}
+
+	/* Controles: 48 px los botones principales y 40 px los compactos --------- */
 
 	.btn {
-		@apply inline-flex min-h-[44px] items-center gap-[9px] border-[1.5px] border-ink
-		       px-[19px] py-[13px] text-[15px] font-medium transition-colors;
+		@apply inline-flex min-h-[48px] items-center justify-center gap-3 whitespace-nowrap rounded-sm border px-5
+		       text-base font-medium transition-colors;
+	}
+
+	.btn-sm {
+		@apply min-h-[40px] px-4 text-sm;
 	}
 
 	.btn-solid {
-		@apply bg-ink text-cream hover:bg-accent hover:text-ink;
+		@apply border-accent bg-accent text-on-accent hover:bg-transparent hover:text-accent;
 	}
 
 	.btn-ghost {
-		@apply bg-transparent text-ink hover:bg-accent;
+		@apply border-line bg-surface text-fg hover:border-accent hover:text-accent;
 	}
 
-	.btn-invert {
-		@apply border-cream text-cream hover:bg-cream hover:text-ink;
+	.btn .arrow,
+	.card .arrow {
+		transition: transform 0.2s var(--ease);
 	}
 
-	.flow-step {
-		@apply border border-ink px-[13px] py-[9px] font-mono text-[12px];
+	.btn:hover .arrow,
+	.card:hover .arrow {
+		transform: translateX(3px);
+	}
+
+	.icon-btn {
+		@apply flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-line bg-surface text-fg
+		       transition-colors hover:border-accent hover:text-accent;
+	}
+
+	/* Muestra de un color para elegir. */
+	.swatch {
+		@apply flex h-10 items-center justify-center rounded-sm;
+	}
+
+	/* Campo de búsqueda, o botón con su aspecto. */
+	.field {
+		@apply flex h-10 w-full items-center gap-3 rounded-sm border border-line bg-surface px-3 text-sm text-muted
+		       transition-colors focus-within:border-accent hover:border-accent;
+	}
+
+	.field input {
+		@apply w-full bg-transparent text-fg outline-none placeholder:text-muted;
+	}
+
+	/* Botón que se queda pulsado. */
+	.toggle {
+		@apply min-h-[40px] rounded-sm border border-line bg-surface px-3 py-1 font-mono text-xs leading-4 text-muted
+		       transition-colors hover:border-accent hover:text-fg;
+	}
+
+	.toggle[aria-pressed='true'] {
+		@apply border-accent text-accent;
+	}
+
+	.tag {
+		@apply inline-flex items-center gap-2 rounded-sm border border-line bg-surface px-2 py-px font-mono text-xs text-fg;
+	}
+
+	/* La misma etiqueta en el stack de un proyecto. */
+	.tag-lg {
+		@apply min-h-[40px] gap-3 px-3 py-1 text-sm;
+	}
+
+	/* Logotipo con el color de su marca, o icono general con el tono suave del sitio. */
+	.tech-icon {
+		color: var(--icon-dark, var(--soft));
+	}
+
+	[data-theme='light'] .tech-icon {
+		color: var(--icon-light, var(--soft));
+	}
+
+	/* Panel: proyecto, escena y cualquier bloque con fondo propio. */
+	.card {
+		@apply relative rounded border border-line bg-surface;
+	}
+
+	/* Imagen suelta o dentro de un panel. */
+	.frame {
+		@apply overflow-hidden rounded-sm border border-line bg-surface;
+	}
+
+	/* Nodo: un paso de la ruta o una prueba de una habilidad. */
+	.node {
+		position: relative;
+		z-index: 1;
+		display: block;
+		flex-shrink: 0;
+		width: 13px;
+		height: 13px;
+		border: 2px solid color-mix(in oklab, var(--muted) 55%, var(--line));
+		border-radius: 50%;
+		background: var(--bg);
+		transition:
+			background-color 0.2s ease,
+			border-color 0.2s ease,
+			box-shadow 0.2s ease;
+		transition-delay: var(--delay, 0ms);
+	}
+
+	.node-on {
+		border-color: var(--accent);
+		background: var(--accent);
+	}
+
+	/* Contenido que cambia al elegir algo: entra con un fundido corto. */
+	.swap {
+		animation: swap 0.28s ease-out;
 	}
 }
 
-/* Mapa de nodos del hero ------------------------------------------- */
+/* Botón para volver arriba ---------------------------------------------- */
 
-.nodemap {
-	position: relative;
-	width: 440px;
-	height: 340px;
+/*
+ * Va en la esquina de la ventana, no en la del contenido: en una pantalla ancha, ahí quedaría en
+ * medio. `--edge` es su distancia al borde. Antes de `xl` es el margen de `wrap`; desde `xl` lo
+ * centra en el margen libre, para no tapar el texto, hasta llegar a 32 px.
+ */
+.to-top {
+	--edge: 20px;
+	margin: 0 var(--edge) max(16px, var(--edge)) 0;
+	transition:
+		color 0.15s ease,
+		border-color 0.15s ease,
+		opacity 0.2s ease,
+		visibility 0.2s;
 }
 
-.nodemap-node {
-	position: absolute;
-	width: 150px;
-	box-sizing: border-box;
-	padding: 9px 11px;
-	background: var(--cream);
-	border: 1px solid var(--ink);
-	font-family: var(--font-mono), monospace;
-	font-size: 12px;
-	line-height: 15px;
-	text-decoration: none;
+.to-top[data-state='hidden'] {
+	opacity: 0;
+	visibility: hidden;
 }
 
-.nodemap-node:hover {
-	background: var(--accent);
+@media (min-width: 640px) {
+	.to-top {
+		--edge: 32px;
+	}
 }
 
-.nodemap-hub {
-	position: absolute;
-	left: 176px;
-	top: 126px;
-	width: 88px;
-	height: 88px;
-	border-radius: 50%;
-	border: 1px solid var(--ink);
-	background: var(--accent);
-	display: flex;
-	flex-direction: column;
+@media (min-width: 1280px) {
+	.to-top {
+		--edge: clamp(8px, 8px + (100vw - 1352px) / 4, 32px);
+	}
+}
+
+/* Sin sitio en el margen, taparía el texto: al leer hacia abajo se oculta. */
+@media (max-width: 1279.98px) {
+	.to-top[data-state='reading'] {
+		opacity: 0;
+		visibility: hidden;
+	}
+}
+
+/* Efecto de terminal --------------------------------------------------- */
+
+.typed {
+	display: inline-flex;
 	align-items: center;
-	justify-content: center;
-	text-align: center;
-	animation: nodemap-pulse 6s ease-in-out infinite;
+	white-space: nowrap;
 }
 
-@keyframes nodemap-float-a {
-	0%, 100% { transform: translate(0, 0); }
-	50% { transform: translate(0, -8px); }
-}
-@keyframes nodemap-float-b {
-	0%, 100% { transform: translate(0, 0); }
-	50% { transform: translate(-7px, 5px); }
-}
-@keyframes nodemap-float-c {
-	0%, 100% { transform: translate(0, 0); }
-	50% { transform: translate(7px, 6px); }
-}
-@keyframes nodemap-pulse {
-	0%, 100% { transform: scale(1); }
-	50% { transform: scale(1.045); }
+.typed-text {
+	overflow: hidden;
 }
 
-.nodemap-n0 { animation: nodemap-float-a 7s ease-in-out infinite; }
-.nodemap-n1 { animation: nodemap-float-b 8.6s ease-in-out 0.6s infinite; }
-.nodemap-n2 { animation: nodemap-float-c 7.8s ease-in-out 1.1s infinite; }
-.nodemap-n3 { animation: nodemap-float-a 9.2s ease-in-out 0.3s infinite; }
+/* Primera escritura: el texto ya está en el HTML y se descubre letra por letra. */
+.typed-text[data-intro] {
+	animation: typed-in calc(var(--chars) * var(--type)) steps(var(--chars)) var(--wait) backwards;
+}
 
-/* Línea de tiempo de experiencia ------------------------------------ */
+@keyframes typed-in {
+	from {
+		max-width: 0;
+	}
+	to {
+		max-width: calc(var(--chars) * 1ch);
+	}
+}
 
-.timeline {
+/* El cursor parpadea 4 segundos con cada texto nuevo y después se queda fijo. */
+.caret {
+	flex-shrink: 0;
+	width: 0.55em;
+	height: 1.15em;
+	margin-left: 2px;
+	background: var(--accent);
+	animation: caret 1s steps(1) 4;
+}
+
+/* El cursor que desaparece al terminar deja su lugar al de la línea siguiente. */
+.caret[data-brief] {
+	animation:
+		caret 1s steps(1) 2,
+		caret-out 0s 2s forwards;
+}
+
+@keyframes caret {
+	50% {
+		opacity: 0;
+	}
+}
+
+@keyframes caret-out {
+	to {
+		visibility: hidden;
+	}
+}
+
+/* Índice de un proyecto ------------------------------------------------ */
+
+/* Columna del texto y, desde `lg`, el índice a su derecha. */
+.case {
+	display: grid;
+}
+
+@media (min-width: 1024px) {
+	.case {
+		grid-template-columns: minmax(0, 1fr) 176px;
+		column-gap: 40px;
+	}
+}
+
+@media (min-width: 1280px) {
+	.case {
+		grid-template-columns: minmax(0, 1fr) 200px;
+		column-gap: 64px;
+	}
+}
+
+.index-step {
 	position: relative;
 }
 
-.timeline::before {
+/* Tramo hasta la sección siguiente y, encima, la parte ya leída. */
+.index-step:not(:last-child)::before,
+.index-step:not(:last-child)::after {
 	content: '';
 	position: absolute;
-	left: 7px;
-	top: 10px;
-	bottom: 12px;
+	left: 6px;
+	top: 18px;
+	bottom: -18px;
 	width: 1px;
-	background: var(--ink);
+	background: var(--line);
 }
 
-.timeline-item {
+.index-step:not(:last-child)::after {
+	background: var(--accent);
+	transform: scaleY(0);
+	transform-origin: top;
+	transition: transform 0.3s var(--ease);
+}
+
+.index-step[data-state='past']::after {
+	transform: none;
+}
+
+.index-link {
+	display: grid;
+	grid-template-columns: 13px minmax(0, 1fr);
+	gap: 14px;
+	padding-block: 8px;
+	font-size: 0.875rem;
+	line-height: 1.375rem;
+	color: var(--muted);
+	transition: color 0.2s ease;
+}
+
+.index-link:hover {
+	color: var(--fg);
+}
+
+.index-link[aria-current] {
+	color: var(--accent);
+}
+
+.index-link .node {
+	margin-top: 4px;
+}
+
+.index-step[data-state='past'] .node,
+.index-step[data-state='active'] .node {
+	border-color: var(--accent);
+}
+
+.index-step[data-state='active'] .node {
+	background: var(--accent);
+}
+
+@keyframes swap {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+}
+
+/* Cuadrícula tenue del inicio ---------------------------------------- */
+
+.grid-bg {
 	position: relative;
-	padding: 0 0 36px 40px;
+	isolation: isolate;
 }
 
-.timeline-item:last-child {
+.grid-bg::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image:
+		linear-gradient(to right, var(--line) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+	background-size: 50px 50px;
+	opacity: 0.38;
+	mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
+	pointer-events: none;
+}
+
+/* La ruta: interfaz → API → datos → despliegue ------------------------ */
+
+/*
+ * En pantallas anchas los pasos van en fila y sus paneles comparten la fila de abajo, uno
+ * encima de otro: la ruta siempre mide lo mismo. En teléfono la ruta es vertical y el panel
+ * del paso elegido se abre justo debajo de él.
+ *
+ * `.route-static` es la misma ruta sin elegir pasos: el flujo y la arquitectura de un proyecto.
+ */
+.route {
+	--step: 220ms;
+	display: grid;
+}
+
+.route-step {
+	position: relative;
+	display: grid;
+	grid-template-columns: 28px minmax(0, 1fr);
+	align-items: center;
+	min-height: 52px;
+	text-align: left;
+	color: var(--muted);
+	transition: color 0.2s ease;
+}
+
+button.route-step:hover,
+.route-step[data-state='active'] {
+	color: var(--fg);
+}
+
+button.route-step:hover .node {
+	border-color: var(--muted);
+}
+
+.route-step[data-state='past'] .node {
+	border-color: var(--accent);
+}
+
+.route-step[data-state='active'] .node {
+	border-color: var(--accent);
+	background: var(--accent);
+}
+
+.route-step[data-state='active'] .node,
+.mark:hover .node,
+.mark:focus-visible .node {
+	box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* Tramo entre un paso y el siguiente. En teléfono baja por el lado izquierdo. */
+.route-seg {
+	position: absolute;
+	left: 6px;
+	top: 32px;
+	bottom: -20px;
+	width: 1px;
+	overflow: hidden;
+	background: var(--line);
+}
+
+.route-step[data-last] .route-seg {
+	display: none;
+}
+
+.route-fill,
+.route-pulse {
+	position: absolute;
+	inset: 0;
+	background: var(--accent);
+}
+
+.route-fill {
+	transform: scaleY(0);
+	transform-origin: top;
+	transition: transform var(--step) linear;
+	transition-delay: var(--delay, 0ms);
+}
+
+.route-step[data-state='past'] .route-fill {
+	transform: none;
+}
+
+/* Pulso de entrada: recorre la ruta completa una sola vez. */
+.route-pulse {
+	background: linear-gradient(to bottom, transparent, var(--accent));
+	transform: translateY(-101%);
+	animation: route-pulse-y 0.5s linear 1;
+	animation-delay: calc(0.35s + var(--i) * 0.4s);
+}
+
+@keyframes route-pulse-y {
+	to {
+		transform: translateY(101%);
+	}
+}
+
+.route-panel {
+	display: none;
+	position: relative;
+	padding: 6px 0 22px 28px;
+}
+
+/* En teléfono, la línea sigue junto al panel abierto hasta el paso siguiente. */
+.route-panel:not([data-last])::before {
+	content: '';
+	position: absolute;
+	left: 6px;
+	top: 0;
+	bottom: -20px;
+	width: 1px;
+	background: var(--line);
+}
+
+.route-panel[data-open] {
+	display: block;
+	animation: swap 0.28s ease-out;
+}
+
+/* Ruta fija: el nodo se alinea con la primera línea del texto y el paso crece con él. */
+.route-static .route-step {
+	align-items: start;
+	min-height: 0;
+	padding-bottom: 28px;
+	color: var(--fg);
+}
+
+.route-static .route-step[data-last] {
 	padding-bottom: 0;
 }
 
-.timeline-dot {
-	position: absolute;
-	left: 0;
-	top: 7px;
-	width: 15px;
-	height: 15px;
-	box-sizing: border-box;
-	border: 1px solid var(--ink);
-	border-radius: 50%;
-	background: var(--cream);
+.route-static .node {
+	margin-top: 7px;
 }
 
-.timeline-dot-current {
-	background: var(--accent);
+.route-static .route-seg {
+	top: 24px;
+	bottom: -3px;
+}
+
+@media (min-width: 768px) {
+	.route {
+		grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+	}
+
+	.route-step,
+	.route-static .route-step,
+	.route-static .route-step[data-last] {
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		gap: 18px;
+		padding: 8px 24px 8px 0;
+	}
+
+	button.route-step {
+		grid-row: 1;
+	}
+
+	.route-static .route-step,
+	.route-static .route-step[data-last] {
+		padding-right: 0;
+	}
+
+	.route-static .node {
+		margin-top: 0;
+	}
+
+	.route-seg,
+	.route-static .route-seg {
+		left: 13px;
+		right: 0;
+		top: 14px;
+		bottom: auto;
+		width: auto;
+		height: 1px;
+	}
+
+	button.route-step[data-last] .route-seg {
+		display: block;
+	}
+
+	.route-static .route-seg {
+		right: calc(var(--gap) * -1);
+	}
+
+	.route-fill {
+		transform: scaleX(0);
+		transform-origin: left;
+	}
+
+	.route-pulse {
+		background: linear-gradient(to right, transparent, var(--accent));
+		transform: translateX(-101%);
+		animation-name: route-pulse-x;
+	}
+
+	.route-panel {
+		display: block;
+		grid-column: 1 / -1;
+		grid-row: 2;
+		padding: 22px 0 0;
+		visibility: hidden;
+	}
+
+	.route-panel:not([data-last])::before {
+		display: none;
+	}
+
+	.route-panel[data-open] {
+		visibility: visible;
+	}
+
+	.route-static {
+		gap: 20px var(--gap);
+	}
+}
+
+/* Con sitio de sobra en su columna, todos los pasos del flujo van en una sola fila. */
+.route-box {
+	container-type: inline-size;
+	/* El último tramo de una fila llega hasta el borde de la columna, no hasta la siguiente. */
+	clip-path: inset(-12px 0 -12px -12px);
+}
+
+@container (min-width: 900px) {
+	.route-static {
+		grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+	}
+}
+
+@keyframes route-pulse-x {
+	to {
+		transform: translateX(101%);
+	}
+}
+
+/* Lista de opciones con un panel abierto ------------------------------- */
+
+/*
+ * Apilada, cada panel se abre y se cierra bajo su opción. Partida (`.picker-split`, desde
+ * `lg`) siempre hay una abierta: las opciones ocupan las primeras `--tabs` columnas de la
+ * rejilla de 12 y el panel, las demás. Con `data-even`, todos los paneles miden lo mismo.
+ */
+.picker {
+	display: grid;
+}
+
+.picker-head {
+	margin: 0;
+}
+
+.picker-tab {
+	display: flex;
+	align-items: baseline;
+	gap: 16px;
+	width: 100%;
+	min-height: 48px;
+	padding-block: 10px;
+	border-top: 1px solid var(--line);
+	font-weight: 500;
+	text-align: left;
+	color: var(--fg);
+	transition: color 0.2s ease;
+}
+
+.picker-tab:hover,
+.picker-tab[aria-expanded='true'],
+.picker-tab[aria-expanded='true'] .label {
+	color: var(--accent);
+}
+
+.picker-tab:disabled,
+.picker-tab:disabled .label {
+	color: var(--muted);
+	text-decoration: line-through;
+	text-decoration-color: var(--line);
+}
+
+.picker-icon {
+	align-self: center;
+	flex-shrink: 0;
+}
+
+.picker-icon-split {
+	display: none;
+}
+
+.picker-panel {
+	display: none;
+	min-width: 0;
+	padding: 4px 0 28px;
+}
+
+.picker-panel[data-open] {
+	display: block;
+	animation: swap 0.28s ease-out;
+}
+
+@media (min-width: 1024px) {
+	.picker-split {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		grid-template-rows: repeat(var(--n), auto) 1fr;
+		column-gap: 32px;
+	}
+
+	.picker-split > .picker-head {
+		grid-column: 1 / span var(--tabs);
+	}
+
+	.picker-split > .picker-panel {
+		grid-column: calc(var(--tabs) + 1) / -1;
+		grid-row: 1 / -1;
+		padding: 0;
+		border-top: 1px solid var(--line);
+	}
+
+	.picker-split[data-even] > .picker-panel {
+		display: block;
+		visibility: hidden;
+	}
+
+	.picker-split[data-even] > .picker-panel[data-open] {
+		visibility: visible;
+	}
+
+	.picker-split .picker-icon {
+		display: none;
+	}
+
+	.picker-split .picker-tab[aria-expanded='true'] .picker-icon-split {
+		display: block;
+	}
+}
+
+/* Matriz de habilidades ------------------------------------------------ */
+
+/*
+ * En teléfono cada habilidad lleva debajo los nombres de los proyectos y puestos donde se usó.
+ * Desde `md` cada uno tiene su columna y el nombre se cambia por un nodo, que también es un
+ * enlace. Si algún día hay más de 6 columnas, se queda la versión con nombres.
+ */
+.matrix-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.matrix-head > .label {
+	flex-basis: 100%;
+}
+
+.matrix-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 20px;
+	padding-block: 12px;
+	border-top: 1px solid var(--line);
+}
+
+.matrix-row:first-child {
+	border-top: 0;
+}
+
+.matrix-name {
+	display: flex;
+	flex-basis: 100%;
+	align-items: center;
+	gap: 12px;
+}
+
+.matrix-cell {
+	display: contents;
+}
+
+.mark {
+	font-size: 0.875rem;
+	line-height: 1.75rem;
+	color: var(--muted);
+}
+
+.mark .node {
+	display: none;
+}
+
+@media (min-width: 768px) {
+	.matrix .matrix-head,
+	.matrix .matrix-row {
+		display: grid;
+		grid-template-columns: minmax(0, 1.9fr) repeat(var(--cols), minmax(0, 1fr));
+		align-items: center;
+		gap: 8px;
+	}
+
+	.matrix .toggle {
+		padding-inline: 4px;
+	}
+
+	/* La misma altura que las opciones de al lado: las líneas de los dos lados coinciden. */
+	.matrix .matrix-row {
+		min-height: 48px;
+		padding-block: 2px;
+		transition: background-color 0.2s ease;
+	}
+
+	.matrix .matrix-row:first-child {
+		min-height: 47px;
+	}
+
+	.matrix .matrix-row:hover {
+		background: var(--surface);
+	}
+
+	.matrix .matrix-cell {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+
+	/* Sin prueba en esa columna: un punto, para poder seguir la fila con la vista. */
+	.matrix .matrix-cell:empty::before {
+		content: '';
+		width: 4px;
+		height: 4px;
+		border-radius: 50%;
+		background: var(--line);
+	}
+
+	.matrix .mark {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		border-radius: 4px;
+	}
+
+	.matrix .mark .node {
+		display: block;
+	}
+
+	.matrix .mark-text {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+	}
+}
+
+/* Pila de carpetas de proyectos --------------------------------------- */
+
+.deck {
+	--lift: 10px;
+	--tab-h: 48px;
+	--tab-w: calc(100% / var(--slots));
+	display: grid;
+	isolation: isolate;
+	/* sitio para las pestañas de las carpetas de atrás, que asoman más arriba */
+	padding-top: calc((var(--shown) - 1) * var(--lift));
+	touch-action: pan-y;
+}
+
+.deck-card {
+	grid-area: 1 / 1;
+	position: relative;
+	z-index: calc(10 - var(--depth));
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	padding-top: var(--tab-h);
+	transform: translateY(calc(var(--depth) * var(--lift) * -1));
+	transform-origin: 50% 110%;
+	transition: transform 0.45s var(--ease);
+	pointer-events: none;
+}
+
+.deck-tab,
+.deck-body {
+	border: 1px solid var(--line);
+	background: var(--bg);
+	pointer-events: auto;
+}
+
+.deck-tab {
+	position: absolute;
+	top: 0;
+	left: calc(var(--slot) * var(--tab-w));
+	z-index: 1;
+	width: calc(var(--tab-w) - 4px);
+	height: calc(var(--tab-h) + 1px);
+	border-bottom: 0;
+	border-radius: 6px 6px 0 0;
+	padding: 0 10px;
+	font-family: var(--font-mono), monospace;
+	font-size: 0.75rem;
+	line-height: 1.25;
+	text-align: left;
+	color: var(--muted);
+	transition: color 0.2s ease;
+}
+
+/* En los teléfonos más estrechos, la palabra más larga no cabe con el margen normal. */
+@media (max-width: 374.98px) {
+	.deck-tab {
+		padding: 0 3px;
+		letter-spacing: -0.04em;
+	}
+}
+
+.deck-tab:hover {
+	color: var(--fg);
+}
+
+.deck-body {
+	flex: 1;
+	border-radius: 6px;
+}
+
+.deck-card[data-first] .deck-body {
+	border-top-left-radius: 0;
+}
+
+.deck-card[data-front] .deck-tab,
+.deck-card[data-front] .deck-body {
+	background: var(--surface);
+}
+
+.deck-card[data-front] .deck-tab {
+	color: var(--accent);
+}
+
+.deck-card[data-front][data-draggable] .deck-body {
+	cursor: grab;
+	user-select: none;
+}
+
+.deck-card[data-hidden] {
+	visibility: hidden;
+}
+
+/* Mientras se arrastra, la carpeta sigue al puntero sin retraso. */
+.deck-card.is-dragging {
+	transition: none;
+}
+
+.deck-card.is-dragging .deck-body {
+	cursor: grabbing;
+}
+
+/* La carpeta sale hacia su lado, pasa detrás de las demás y vuelve a asomar. */
+.deck-card.is-leaving {
+	visibility: visible;
+	animation: deck-leave 0.6s linear;
+}
+
+.deck-card.is-leaving * {
+	pointer-events: none;
+}
+
+@keyframes deck-leave {
+	0% {
+		z-index: 20;
+		opacity: 1;
+		transform: translateX(var(--from-x, 0px)) rotate(var(--from-r, 0deg));
+		animation-timing-function: cubic-bezier(0.4, 0, 0.9, 0.6);
+	}
+	52% {
+		z-index: 20;
+		opacity: 0;
+		transform: translateX(calc(var(--dir) * 55%)) rotate(calc(var(--dir) * 5deg));
+	}
+	53% {
+		z-index: 0;
+		opacity: 0;
+		transform: translateY(calc(var(--depth) * var(--lift) * -1 + 16px));
+		animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	100% {
+		z-index: 0;
+		opacity: var(--end, 1);
+		transform: translateY(calc(var(--depth) * var(--lift) * -1));
+	}
+}
+
+@media (min-width: 640px) {
+	.deck {
+		--lift: 12px;
+		--tab-w: min(236px, calc(100% / var(--slots)));
+	}
+
+	.deck-tab {
+		padding: 0 18px;
+		font-size: 0.875rem;
+		white-space: nowrap;
+	}
+}
+
+/* Imagen de un proyecto ------------------------------------------------ */
+
+/*
+ * Fondo azul de las capturas: el mismo de la portada de Gestión Documental, para que los tres
+ * proyectos se vean como una serie. No cambia con el tema porque acompaña a la imagen. Las
+ * medidas van en `cqw`: la ventana se ve igual en una miniatura que a todo el ancho.
+ */
+.cover {
+	container-type: inline-size;
+	aspect-ratio: 16 / 9;
+	background: linear-gradient(118deg, #0c1533 0%, #12306f 46%, #2f7fd0 82%, #a9dcf5 100%);
+}
+
+.cover-stage {
+	display: flex;
+	height: 100%;
+	align-items: center;
+	padding-inline: 4cqw;
+}
+
+.cover-window {
+	width: 100%;
+	overflow: hidden;
+	border-radius: 1cqw;
+	background: #0f1a36;
+}
+
+.cover-bar {
+	display: flex;
+	align-items: center;
+	gap: 0.7cqw;
+	height: 3.4cqw;
+	padding-inline: 1.4cqw;
+}
+
+.cover-bar > span {
+	width: 0.9cqw;
+	height: 0.9cqw;
+	border-radius: 50%;
+	background: #4a5f94;
+}
+
+/* Escena de "Sobre mí" -------------------------------------------------- */
+
+/* La ilustración se funde con el panel: hacia abajo en teléfono y hacia el texto en pantallas anchas. */
+.scene-art {
+	mask-image: linear-gradient(to top, transparent 0%, #000 34%);
+}
+
+@media (min-width: 1024px) {
+	.scene-art {
+		mask-image: linear-gradient(to right, transparent 0%, #000 38%);
+	}
+}
+
+/* Contacto -------------------------------------------------------------- */
+
+/* El correo llena el ancho en una línea: sus 27 letras miden unas 15 veces el tamaño de la fuente. */
+.email-box {
+	container-type: inline-size;
+}
+
+.email {
+	@apply font-mono font-medium tracking-[-0.04em];
+	/* En teléfono la línea es baja: el botón mide al menos lo mismo que los demás. */
+	min-height: 40px;
+	font-size: clamp(1rem, 6.5cqw, 5rem);
+	line-height: 1.2;
+}
+
+/* Diálogos (certificados, capturas, buscador, menú) -------------------- */
+
+dialog.dialog {
+	padding: 0;
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	background: var(--surface);
+	color: var(--fg);
+	max-width: min(96vw, 1100px);
+	max-height: 92vh;
+}
+
+dialog::backdrop {
+	background: rgb(0 0 0 / 72%);
+}
+
+dialog.dialog-lightbox {
+	max-width: 100vw;
+	max-height: 100vh;
+	width: 100vw;
+	height: 100vh;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+}
+
+dialog.dialog-lightbox::backdrop {
+	background: rgb(0 0 0 / 92%);
+}
+
+/*
+ * El menú se despliega desde el encabezado, que no se mueve. Mide lo que su contenido y detrás se
+ * ve la página. Si no cabe en la pantalla, se desplaza por dentro.
+ */
+dialog.dialog-menu {
+	inset: 0 0 auto;
+	width: 100%;
+	max-width: none;
+	max-height: 100dvh;
+	margin: 0;
+	border-width: 0 0 1px;
+	border-radius: 0;
+	background: var(--bg);
+	overscroll-behavior: contain;
+}
+
+dialog.dialog-menu[open] {
+	animation: menu-open 0.28s var(--ease);
+}
+
+dialog.dialog-menu::backdrop {
+	background: rgb(0 0 0 / 55%);
+}
+
+@keyframes menu-open {
+	from {
+		clip-path: inset(0 0 calc(100% - var(--bar)) 0);
+	}
+	to {
+		clip-path: inset(0);
+	}
+}
+
+/* Movimiento reducido -------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+	.swap,
+	.deck-card.is-leaving,
+	.route-panel[data-open],
+	.picker-panel[data-open] {
+		animation: none;
+	}
+
+	.route-pulse {
+		display: none;
+	}
 }
