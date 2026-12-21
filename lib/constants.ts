@@ -951,6 +951,21 @@ export const projects: Project[] = [
 			{
 				type: 'image',
 				kind: 'cover',
+				src: '/project-images/renombrador-eps/cinco-formas-de-pedirla.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'El archivo SI80101.pdf se conecta con los cinco nombres que piden SOS, FOMAG, Seguros Bolívar, Coomeva y Seguros Sura. Debajo, tres problemas: hacerlo uno por uno, entregar todo por separado y que se rechace si falta un archivo.',
+					en: 'The file SI80101.pdf connects to the five names that SOS, FOMAG, Seguros Bolívar, Coomeva and Seguros Sura ask for. Below, three problems: doing it one by one, delivering everything separately and being rejected if one file is missing.',
+				},
+				caption: {
+					es: 'El problema: una factura, cinco formas de pedirla.',
+					en: 'The problem: one invoice, five ways of asking for it.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
 				src: '/project-images/renombrador-eps/automatiza-tu-radicacion.webp',
 				width: 1600,
 				height: 900,
@@ -961,6 +976,21 @@ export const projects: Project[] = [
 				caption: {
 					es: 'El valor a radicar y el estado de cada factura, antes de renombrar.',
 					en: 'The value to file and the state of each invoice, before renaming.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
+				src: '/project-images/renombrador-eps/en-tres-pasos.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'Los tres pasos de Radi: elegir la aseguradora, soltar los ZIP y ver qué factura está incompleta, y descargar todo en sus carpetas, listo para radicar.',
+					en: 'The three steps in Radi: pick the insurer, drop in the ZIP files and see which invoice is incomplete, and download everything in its folders, ready to file.',
+				},
+				caption: {
+					es: 'De los ZIP a la radicación, en tres pasos.',
+					en: 'From the ZIP files to filing, in three steps.',
 				},
 			},
 			{
