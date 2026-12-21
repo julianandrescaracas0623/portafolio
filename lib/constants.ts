@@ -24,14 +24,14 @@ export const profile = {
 		es: [
 			'Me gusta entender cómo funcionan las cosas antes de empezar a construirlas: cómo se desarrolla un proceso, qué necesidades existen y cómo la tecnología puede hacerlo más eficiente.',
 			'Comencé mi trayectoria profesional en soporte técnico e infraestructura TI, trabajando directamente con usuarios, equipos y sistemas en diferentes entornos organizacionales. Esta experiencia me permitió adquirir una base sólida en la gestión de tecnologías, resolución de problemas y atención de necesidades técnicas, además de comprender cómo la tecnología impacta los procesos cotidianos de las organizaciones.',
-			'Posteriormente, asumí responsabilidades en la gestión de TI de una IPS, donde, además de administrar sistemas e infraestructura, trabajé de cerca con diferentes áreas de la organización, como facturación y gestión humana. Esta experiencia me permitió comprender sus procesos, identificar necesidades y encontrar oportunidades para optimizarlos mediante la tecnología. A partir de una necesidad identificada en el área de facturación, desarrollé Renombrador EPS, una herramienta que surgió para simplificar y automatizar una tarea que se realizaba manualmente, convirtiendo un problema operativo en una solución de software.',
+			'Posteriormente, asumí responsabilidades en la gestión de TI de una IPS, donde, además de administrar sistemas e infraestructura, trabajé de cerca con diferentes áreas de la organización, como facturación y gestión humana. Esta experiencia me permitió comprender sus procesos, identificar necesidades y encontrar oportunidades para optimizarlos mediante la tecnología. A partir de una necesidad identificada en el área de facturación, desarrollé Radi (antes Renombrador EPS), una herramienta que surgió para simplificar y automatizar una tarea que se realizaba manualmente, convirtiendo un problema operativo en una solución de software.',
 			'Más adelante, en ILBG, fortalecí mi experiencia en el desarrollo de aplicaciones empresariales, participando en la implementación de funcionalidades, mejoras de plataformas, automatización de procesos e integración de diferentes componentes de software. Allí trabajé tanto en frontend como en backend, bases de datos y soluciones orientadas a optimizar procesos.',
 			'Actualmente enfoco mi perfil en el desarrollo de software, combinando mi experiencia en sistemas con la construcción de aplicaciones y soluciones tecnológicas. Me interesa crear software que responda a necesidades reales, que sea funcional, mantenible y que aporte valor a quienes lo utilizan.',
 		],
 		en: [
 			'I like to understand how things work before I start building them: how a process is carried out, what needs exist and how technology can make it more efficient.',
 			'I began my professional career in technical support and IT infrastructure, working directly with users, equipment and systems in different organisational environments. This experience gave me a solid foundation in technology management, problem-solving and meeting technical needs, and helped me understand how technology affects the everyday processes of organisations.',
-			'I later took on IT management responsibilities at an IPS (healthcare provider), where, in addition to managing systems and infrastructure, I worked closely with different areas of the organisation, such as billing and human resources. This experience allowed me to understand their processes, identify needs and find opportunities to optimise them through technology. In response to a need identified in the billing department, I developed Renombrador EPS, a tool created to simplify and automate a task that was done manually, turning an operational problem into a software solution.',
+			'I later took on IT management responsibilities at an IPS (healthcare provider), where, in addition to managing systems and infrastructure, I worked closely with different areas of the organisation, such as billing and human resources. This experience allowed me to understand their processes, identify needs and find opportunities to optimise them through technology. In response to a need identified in the billing department, I developed Radi (formerly Renombrador EPS), a tool created to simplify and automate a task that was done manually, turning an operational problem into a software solution.',
 			'After that, at ILBG, I strengthened my experience in enterprise application development, taking part in feature implementation, platform improvements, process automation and the integration of different software components. There I worked on both frontend and backend, as well as databases and solutions aimed at optimising processes.',
 			'I currently focus on software development, combining my experience in systems with building applications and technology solutions. I am interested in creating software that meets real needs, is functional and maintainable, and adds value for the people who use it.',
 		],
@@ -140,8 +140,8 @@ export const experiences: Experience[] = [
 		org: { es: 'IPS Salud Integral · Cartago', en: 'IPS Salud Integral · Cartago' },
 		bullets: [
 			{
-				es: 'Desarrollé y desplegué Renombrador EPS, una aplicación web con Flask y React para el área de facturación. Automatiza el renombrado y la organización de los soportes de cuentas médicas (PDF, RIPS y CUV) con reglas configurables por EPS, los agrupa por número de factura y avisa cuáles facturas están incompletas antes de radicar.',
-				en: 'Developed and deployed Renombrador EPS, a Flask and React web application for the billing department. It automates renaming and organising medical claim support files (PDF, RIPS and CUV) with configurable rules for each EPS insurer, groups them by invoice number and flags incomplete invoices before filing.',
+				es: 'Desarrollé y desplegué Radi (antes Renombrador EPS), una aplicación web con Flask y React para el área de facturación. Automatiza la preparación de las cuentas médicas para radicar: renombra y organiza los soportes (PDF, RIPS y CUV) con reglas configurables por EPS y prepagada, los agrupa por número de factura y avisa cuáles facturas están incompletas antes de radicar.',
+				en: 'Developed and deployed Radi (formerly Renombrador EPS), a Flask and React web application for the billing department. It automates preparing medical claims for filing: it renames and organises the support files (PDF, RIPS and CUV) with configurable rules for each EPS and prepaid insurer, groups them by invoice number and flags incomplete invoices before filing.',
 			},
 			{
 				es: 'Desarrollé funcionalidades para Clisoft, plataforma clínica SaaS multi-tenant.',
@@ -793,16 +793,16 @@ export const projects: Project[] = [
 	},
 	{
 		slug: 'renombrador-eps',
-		name: { es: 'Renombrador EPS', en: 'Renombrador EPS' },
-		tagline: { es: 'Soportes para radicar a EPS', en: 'Claim support files for EPS' },
+		name: { es: 'Radi', en: 'Radi' },
+		tagline: { es: 'Radicación de cuentas', en: 'Medical claims filing' },
 		card: {
-			es: 'Herramienta web con la que el área de facturación de una IPS renombra y organiza los soportes de cuentas médicas (PDF, RIPS, CUV) según las reglas de cada EPS y recibe aviso de las facturas incompletas antes de radicar. En uso diario; cubre SOS y FOMAG.',
-			en: 'Web tool that lets a healthcare provider’s billing team rename and organise medical claim support files (PDF, RIPS, CUV) to each EPS insurer’s rules and flags incomplete invoices before filing. In daily use; covers SOS and FOMAG.',
+			es: 'Automatiza la preparación de cuentas médicas para radicar: renombra y organiza los soportes (PDF, RIPS, CUV) como los pide cada EPS y prepagada, suma el valor del lote y avisa qué factura está incompleta. En uso diario; cubre SOS, FOMAG, Seguros Bolívar, Coomeva y Seguros Sura.',
+			en: 'Automates preparing medical claims for filing: it renames and organises the support files (PDF, RIPS, CUV) the way each EPS and prepaid insurer asks for them, adds up the batch value and flags incomplete invoices. In daily use; covers SOS, FOMAG, Seguros Bolívar, Coomeva and Seguros Sura.',
 		},
 		cardChips: ['Python', 'Flask', 'React', 'Docker'],
 		lead: {
-			es: 'Herramienta web para preparar la radicación de cuentas médicas ante las EPS: se elige la EPS, se suben los ZIP con los soportes y se descarga un paquete con los archivos renombrados y organizados según sus reglas, con aviso de las facturas a las que les falta un archivo obligatorio. Nació como dos notebooks de Jupyter y hoy el área de facturación de la IPS Salud Integral la usa a diario. Cubre SOS y FOMAG.',
-			en: 'Web tool for preparing medical claim submissions to EPS health insurers: pick the EPS, upload the ZIP files with the supporting documents and download a package with the files renamed and organised to its rules, with a warning for every invoice missing a mandatory file. It started as two Jupyter notebooks and is now used daily by the billing team at IPS Salud Integral, a healthcare provider. It covers SOS and FOMAG.',
+			es: 'Radi automatiza la preparación de cuentas médicas para radicar ante EPS y medicina prepagada: se elige la entidad, se sueltan los ZIP con los soportes y se descarga un paquete con los archivos renombrados y organizados como los pide su portal, con el valor total del lote y aviso de las facturas a las que les falta un archivo obligatorio. Nació como dos notebooks de Jupyter, se llamó Renombrador EPS y hoy el área de facturación de la IPS Salud Integral la usa a diario. Cubre SOS, FOMAG, Seguros Bolívar, Coomeva y Seguros Sura.',
+			en: 'Radi automates preparing medical claims for filing with EPS and prepaid health insurers: pick the insurer, drop in the ZIP files with the supporting documents and download a package with the files renamed and organised the way its portal asks for them, with the total value of the batch and a warning for every invoice missing a mandatory file. It started as two Jupyter notebooks, was called Renombrador EPS and is now used daily by the billing team at IPS Salud Integral, a healthcare provider. It covers SOS, FOMAG, Seguros Bolívar, Coomeva and Seguros Sura.',
 		},
 		meta: {
 			clientLabel: { es: 'Contexto', en: 'Context' },
@@ -819,25 +819,25 @@ export const projects: Project[] = [
 			year: { es: '2026', en: '2026' },
 		},
 		problem: {
-			es: 'Cada EPS pide los soportes de las facturas (PDF, RIPS en JSON y XML, CUV) con nombres y una organización específicos. Prepararlos a mano significaba renombrar decenas o cientos de archivos uno por uno, separar los soportes de los RIPS en paquetes distintos, agrupar todo por factura y descubrir tarde que a alguna le faltaba un archivo y la radicación sería rechazada: un trabajo repetitivo, lento y propenso a errores de digitación. La primera automatización fueron dos notebooks que corrían en Google Colab; esta herramienta lleva esa lógica a una aplicación web que no exige instalar nada.',
-			en: 'Each EPS insurer requires invoice support files (PDFs, RIPS in JSON and XML, CUV) with specific names and a specific structure. Preparing them by hand meant renaming dozens or hundreds of files one at a time, splitting supports and RIPS into separate packages, grouping everything by invoice and finding out too late that an invoice was missing a file and the submission would be rejected: repetitive, slow work prone to typing errors. The first automation was two notebooks run in Google Colab; this tool brings that logic to a web application that requires no installation.',
+			es: 'Cada EPS y cada prepagada pide los soportes de las facturas (PDF, RIPS en JSON y XML, CUV) con nombres y una organización específicos. Prepararlos a mano significaba renombrar decenas o cientos de archivos uno por uno, separar los soportes de los RIPS en paquetes distintos, agrupar todo por factura y descubrir tarde que a alguna le faltaba un archivo y la radicación sería rechazada: un trabajo repetitivo, lento y propenso a errores de digitación. La primera automatización fueron dos notebooks que corrían en Google Colab; esta herramienta lleva esa lógica a una aplicación web que no exige instalar nada.',
+			en: 'Each EPS and prepaid insurer requires invoice support files (PDFs, RIPS in JSON and XML, CUV) with specific names and a specific structure. Preparing them by hand meant renaming dozens or hundreds of files one at a time, splitting supports and RIPS into separate packages, grouping everything by invoice and finding out too late that an invoice was missing a file and the submission would be rejected: repetitive, slow work prone to typing errors. The first automation was two notebooks run in Google Colab; this tool brings that logic to a web application that requires no installation.',
 		},
 		principleTitle: {
-			es: 'Una EPS nueva es configuración, no código',
-			en: 'A new EPS is configuration, not code',
+			es: 'Se adapta a la forma de radicar de cada entidad',
+			en: 'It adapts to how each insurer takes claims',
 		},
 		principleBody: {
-			es: 'Cada EPS se declara en una sola entrada con su modo de salida y su mapeo de prefijos por defecto. Los tres modos de empaquetado ya existen y la interfaz construye el selector a partir de lo que publica la API, así que añadir una EPS que use un modo existente no toca el código.',
-			en: 'Each EPS is declared in a single entry with its output mode and default prefix mapping. The three packaging modes already exist and the interface builds its selector from what the API publishes, so adding an EPS that uses an existing mode touches no code.',
+			es: 'Cada entidad se declara en una sola entrada con su modo de salida, sus reglas de renombrado y la estructura que entrega. La interfaz construye el selector y la vista previa con lo que publica la API: añadir una entidad que use un modo existente no toca el código, y la que pide algo distinto, como Seguros Sura, suma su propio modo.',
+			en: 'Each insurer is declared in a single entry with its output mode, its renaming rules and the structure it delivers. The interface builds the selector and the preview from what the API publishes: adding an insurer that uses an existing mode touches no code, and one that asks for something different, such as Seguros Sura, adds its own mode.',
 		},
 		goal: {
-			es: 'Pasar de renombrar archivo por archivo a elegir la EPS, subir los ZIP y descargar el resultado listo para radicar, con aviso previo de las facturas incompletas. Lo que la herramienta tiene que cumplir:',
-			en: 'Go from renaming file by file to picking the EPS, uploading the ZIP files and downloading a result ready to file, with advance warning of incomplete invoices. What the tool has to deliver:',
+			es: 'Pasar de renombrar archivo por archivo a elegir la entidad, subir los ZIP y descargar el resultado listo para radicar, con aviso previo de las facturas incompletas. Lo que la herramienta tiene que cumplir:',
+			en: 'Go from renaming file by file to picking the insurer, uploading the ZIP files and downloading a result ready to file, with advance warning of incomplete invoices. What the tool has to deliver:',
 		},
 		criteria: [
 			{
-				es: 'Preparar un lote completo desde el navegador, sin instalar nada: elegir la EPS, subir uno o varios ZIP y descargar el paquete con los nombres y la estructura de carpetas que exige esa EPS.',
-				en: 'Prepare a full batch from the browser, with nothing to install: pick the EPS, upload one or more ZIP files and download the package with the names and folder structure that EPS requires.',
+				es: 'Preparar un lote completo desde el navegador, sin instalar nada: elegir la entidad, subir uno o varios ZIP y descargar el paquete con los nombres y la estructura de carpetas que exige.',
+				en: 'Prepare a full batch from the browser, with nothing to install: pick the insurer, upload one or more ZIP files and download the package with the names and folder structure it requires.',
 			},
 			{
 				es: 'Identificar la factura de cada archivo por su número, aunque sus soportes y sus RIPS lleguen en ZIP distintos, y agrupar todo por factura.',
@@ -846,6 +846,10 @@ export const projects: Project[] = [
 			{
 				es: 'Avisar antes de radicar de cada factura a la que le falte un archivo obligatorio: el PDF de la factura (FEV), el RIPS o el CUV.',
 				en: 'Warn before filing about every invoice missing a mandatory file: the invoice PDF (FEV), the RIPS or the CUV.',
+			},
+			{
+				es: 'Mostrar el valor total que se va a radicar, leído del XML de cada factura, y separar el de las facturas incompletas.',
+				en: 'Show the total value about to be filed, read from each invoice’s XML, and keep the value of incomplete invoices apart.',
 			},
 			{
 				es: 'Aceptar lotes de hasta 2,5 GB (unos 100 ZIP de 20 MB) y permitir volver a descargar el resultado durante 24 horas.',
@@ -859,18 +863,18 @@ export const projects: Project[] = [
 		decisions: [
 			{
 				n: '01',
-				title: { es: 'Cada EPS es una entrada de configuración', en: 'Each EPS is a configuration entry' },
+				title: { es: 'Cada entidad es una entrada de configuración', en: 'Each insurer is a configuration entry' },
 				body: {
-					es: 'Una EPS es un dataclass inmutable con id, nombre, modo de salida y mapeo de prefijos por defecto, registrado en un diccionario. Hay tres modos: un solo ZIP renombrado; un ZIP con las carpetas soportes, rips y cuv, sin XML (SOS); o Sop.zip y Rips.zip con una carpeta por factura (FOMAG). El frontend lee la lista en /api/eps y pinta una tarjeta por EPS con la descripción de su modo.',
-					en: 'An EPS is an immutable dataclass with id, name, output mode and default prefix mapping, registered in a dictionary. There are three modes: a single renamed ZIP; one ZIP with soportes, rips and cuv folders, without XML (SOS); or Sop.zip and Rips.zip with one folder per invoice (FOMAG). The frontend reads the list from /api/eps and renders a card per EPS describing its mode.',
+					es: 'Una entidad es un dataclass inmutable con id, nombre, modo de salida, reglas de renombrado y estructura de la descarga, registrado en un diccionario. El modo decide cómo se empaqueta: carpetas soportes, rips y cuv (SOS); Sop.zip y Rips.zip (FOMAG); un ZIP por factura (Seguros Bolívar); RIPS aparte de los soportes (Coomeva); o una carpeta por cada paso del portal (Seguros Sura). El frontend lee la lista en /api/eps y pinta una tarjeta por entidad.',
+					en: 'An insurer is an immutable dataclass with id, name, output mode, renaming rules and download structure, registered in a dictionary. The mode decides the packaging: soportes, rips and cuv folders (SOS); Sop.zip and Rips.zip (FOMAG); one ZIP per invoice (Seguros Bolívar); RIPS apart from the supports (Coomeva); or one folder per portal step (Seguros Sura). The frontend reads the list from /api/eps and renders a card per insurer.',
 				},
 			},
 			{
 				n: '02',
 				title: { es: 'Mapeo de prefijos editable, el más largo primero', en: 'Editable prefix mapping, longest first' },
 				body: {
-					es: 'El renombrado sustituye el prefijo del PDF según pares origen → destino que se cargan de la EPS y se pueden editar en pantalla antes de procesar. Los prefijos se prueban del más largo al más corto, para que SI no capture SNFE. Se conserva una regla de los notebooks originales: si en un mismo ZIP coexisten archivos EPI y HEV, los EPI no se renombran.',
-					en: 'Renaming replaces the PDF prefix using source → target pairs loaded from the EPS and editable on screen before processing. Prefixes are tried from longest to shortest, so SI does not capture SNFE. One rule from the original notebooks is kept: if EPI and HEV files coexist in the same ZIP, the EPI files are left unrenamed.',
+					es: 'El renombrado sustituye el prefijo del PDF según pares origen → destino que se cargan de la entidad y se pueden editar en pantalla antes de procesar. Los prefijos se prueban del más largo al más corto, para que SI no capture SNFE. Se conserva una regla de los notebooks originales: si en un mismo ZIP coexisten archivos EPI y HEV, los EPI no se renombran.',
+					en: 'Renaming replaces the PDF prefix using source → target pairs loaded from the insurer and editable on screen before processing. Prefixes are tried from longest to shortest, so SI does not capture SNFE. One rule from the original notebooks is kept: if EPI and HEV files coexist in the same ZIP, the EPI files are left unrenamed.',
 				},
 			},
 			{
@@ -907,18 +911,18 @@ export const projects: Project[] = [
 			},
 		],
 		flow: [
-			{ es: 'Elegir la EPS', en: 'Pick the EPS' },
-			{ es: 'Ajustar el mapeo de prefijos', en: 'Adjust the prefix mapping' },
-			{ es: 'Arrastrar los ZIP', en: 'Drag in the ZIP files' },
-			{ es: 'Procesar y revisar los avisos', en: 'Process and review the warnings' },
-			{ es: 'Descargar desde el historial', en: 'Download from the history' },
+			{ es: 'Elegir la entidad', en: 'Pick the insurer' },
+			{ es: 'Soltar los ZIP', en: 'Drop in the ZIP files' },
+			{ es: 'Revisar el valor y lo que falta', en: 'Check the value and what is missing' },
+			{ es: 'Renombrar el lote', en: 'Rename the batch' },
+			{ es: 'Descargar y radicar', en: 'Download and file' },
 		],
 		flowNote: {
-			es: 'Al elegir la EPS se carga su mapeo por defecto. El servidor extrae cada ZIP, identifica la factura de cada archivo, renombra los PDF, clasifica soportes, RIPS y CUV y arma el paquete con la estructura de esa EPS: para SOS, un ZIP con las carpetas soportes, rips y cuv; para FOMAG, Sop.zip y Rips.zip con una carpeta por factura. La respuesta abre el historial con un resumen por archivo (PDF totales, renombrados, duplicados) y la lista de facturas sin FEV, RIPS, CUV o soportes; el resultado se puede volver a descargar durante 24 horas.',
-			en: 'Picking the EPS loads its default mapping. The server extracts each ZIP, identifies each file’s invoice, renames the PDFs, sorts supports, RIPS and CUV and builds the package with that EPS’s structure: for SOS, one ZIP with soportes, rips and cuv folders; for FOMAG, Sop.zip and Rips.zip with one folder per invoice. The response opens the history with a per-file summary (total PDFs, renamed, duplicates) and the list of invoices missing FEV, RIPS, CUV or supports; the result can be downloaded again for 24 hours.',
+			es: 'Al elegir la entidad se cargan sus reglas, que se pueden ajustar en pantalla. Al soltar los ZIP, el navegador lee el contenido de cada uno sin subirlo y muestra una tabla por factura con lo que trae, lo que le falta y su valor, junto a una vista previa de la descarga. Al renombrar, el servidor extrae cada ZIP, identifica la factura de cada archivo, clasifica soportes, RIPS y CUV y arma el paquete con la estructura de esa entidad. El resultado se puede volver a descargar desde el historial durante 24 horas. Aparte, una calculadora obtiene el porcentaje de copago en medicina prepagada.',
+			en: 'Picking the insurer loads its rules, which can be adjusted on screen. When the ZIP files are dropped in, the browser reads the contents of each one without uploading it and shows a table by invoice with what it includes, what is missing and its value, next to a preview of the download. On renaming, the server extracts each ZIP, identifies each file’s invoice, sorts supports, RIPS and CUV and builds the package with that insurer’s structure. The result can be downloaded again from the history for 24 hours. Separately, a calculator works out the co-payment percentage for prepaid plans.',
 		},
 		stack: [
-			{ label: { es: 'Cliente web', en: 'Web client' }, items: ['React', 'TypeScript', 'Vite', 'oxlint'] },
+			{ label: { es: 'Cliente web', en: 'Web client' }, items: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'oxlint'] },
 			{ label: { es: 'API y procesamiento', en: 'API and processing' }, items: ['Python', 'Flask', 'Werkzeug', 'gunicorn'] },
 			{ label: { es: 'Despliegue', en: 'Deployment' }, items: ['Docker', 'Coolify', 'Traefik', 'Let’s Encrypt'] },
 			{ label: { es: 'Prototipo', en: 'Prototype' }, items: ['Jupyter Notebook', 'Google Colab'] },
@@ -929,17 +933,94 @@ export const projects: Project[] = [
 		},
 		media: [
 			{
-				type: 'image',
-				src: '/project-images/renombrador-eps/pantalla-principal.jpeg',
-				width: 1600,
-				height: 759,
+				type: 'video',
+				kind: 'cover',
+				src: '/project-images/renombrador-eps/video-radi.mp4',
+				poster: '/project-images/renombrador-eps/antes-y-ahora.webp',
+				width: 1920,
+				height: 1080,
 				alt: {
-					es: 'Renombrador de soportes EPS: a la izquierda el panel de historial, vacío hasta procesar el primer lote; en el centro, el formulario en tres pasos: elegir la EPS (SOS o FOMAG), mapear los prefijos de origen a destino y arrastrar los archivos ZIP; abajo, el botón Procesar y generar descarga.',
-					en: 'EPS support renamer: on the left the history panel, empty until the first batch is processed; in the middle, the three-step form: choose the EPS (SOS or FOMAG), map source prefixes to target ones and drop the ZIP files; at the bottom, the Process and generate download button.',
+					es: 'Video de Radi, de minuto y medio, con música y textos en pantalla. Muestra cómo era preparar una factura a mano, con archivos repetidos y mal nombrados, cómo queda ordenada para cada una de las cinco entidades y un lote completo de principio a fin, con datos simulados.',
+					en: 'A minute-and-a-half video of Radi, with music and on-screen text in Spanish. It shows what preparing an invoice by hand was like, with repeated and misnamed files, how it ends up organised for each of the five insurers and a full batch from start to finish, with simulated data.',
 				},
 				caption: {
-					es: 'Tres pasos: elegir la EPS, mapear prefijos y soltar los ZIP.',
-					en: 'Three steps: pick the EPS, map the prefixes and drop the ZIPs.',
+					es: 'Antes, todo a mano. Ahora, con Radi. Datos simulados.',
+					en: 'Before, all by hand. Now, with Radi. Simulated data.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
+				src: '/project-images/renombrador-eps/automatiza-tu-radicacion.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'Pantalla de Radi con un lote de 24 facturas: el valor a radicar, el avance de facturas completas y la tabla por factura, con un aviso de que a una le falta el CUV.',
+					en: 'Radi screen with a batch of 24 invoices: the value to file, the progress of complete invoices and the table by invoice, with a warning that one is missing its CUV.',
+				},
+				caption: {
+					es: 'El valor a radicar y el estado de cada factura, antes de renombrar.',
+					en: 'The value to file and the state of each invoice, before renaming.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
+				src: '/project-images/renombrador-eps/cada-entidad.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'A la izquierda, los archivos de una factura como salen del sistema; a la derecha, los mismos archivos en las carpetas que pide el portal de Seguros Sura. Arriba, las cinco entidades: SOS, FOMAG, Seguros Bolívar, Coomeva y Seguros Sura.',
+					en: 'On the left, an invoice’s files as they come out of the system; on the right, the same files in the folders the Seguros Sura portal asks for. Above, the five insurers: SOS, FOMAG, Seguros Bolívar, Coomeva and Seguros Sura.',
+				},
+				caption: {
+					es: 'La misma factura, organizada como la pide cada entidad.',
+					en: 'The same invoice, organised the way each insurer asks for it.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
+				src: '/project-images/renombrador-eps/detecta-lo-que-falta.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'Revisión de un lote en Radi: 23 de 24 facturas completas, el valor de la que falta por completar y la tabla, con la factura sin CUV en la primera fila.',
+					en: 'Reviewing a batch in Radi: 23 of 24 invoices complete, the value of the one still incomplete and the table, with the invoice missing its CUV in the first row.',
+				},
+				caption: {
+					es: 'Las facturas incompletas salen de primeras.',
+					en: 'Incomplete invoices come first.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
+				src: '/project-images/renombrador-eps/listo-para-radicar.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'Resultado de un lote en Radi: el mensaje Listo para radicar, el botón para descargar el ZIP, el valor listo para radicar y el resumen de archivos.',
+					en: 'Result of a batch in Radi: the message Listo para radicar (ready to file), the button to download the ZIP, the value ready to file and the file summary.',
+				},
+				caption: {
+					es: 'La descarga queda disponible 24 horas.',
+					en: 'The download stays available for 24 hours.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
+				src: '/project-images/renombrador-eps/copagos.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'Calculadora de copagos de Radi: con un servicio de 386.309 pesos y un copago de 87.798, el paciente paga el 22,727 %.',
+					en: 'Radi’s co-payment calculator: for a service of 386,309 pesos and a co-payment of 87,798, the patient pays 22.727%.',
+				},
+				caption: {
+					es: 'Calculadora de copagos para medicina prepagada.',
+					en: 'Co-payment calculator for prepaid plans.',
 				},
 			},
 		],
