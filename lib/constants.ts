@@ -497,6 +497,112 @@ export const projects: Project[] = [
 		},
 		media: [
 			{
+				type: 'video',
+				kind: 'cover',
+				src: '/project-images/assetcontrol/video-assetcontrol.mp4',
+				poster: '/project-images/assetcontrol/antes-y-ahora.webp',
+				width: 1920,
+				height: 1080,
+				alt: {
+					es: 'Video de AssetControl, de poco más de un minuto, con música y textos en pantalla. Compara una hoja de cálculo con errores y el inventario por códigos de barras, y muestra el escaneo desde el celular, el alta de un activo, las discrepancias, el informe con el valor total y los permisos por rol, con datos simulados.',
+					en: 'A video of AssetControl, just over a minute long, with music and on-screen text in Spanish. It compares an error-ridden spreadsheet with a barcode inventory, and shows scanning from the phone, registering an asset, discrepancies, the report with the total value and role permissions, with simulated data.',
+				},
+				caption: {
+					es: 'Antes, todo en Excel. Ahora, con un escaneo. Datos simulados.',
+					en: 'Before, everything in Excel. Now, with a scan. Simulated data.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
+				src: '/project-images/assetcontrol/escanear-sticker.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'Celular con la pantalla de conteo: la cámara lee el código de barras AC-000493 de un sticker, que se ve ampliado al lado.',
+					en: 'Phone on the counting screen: the camera reads barcode AC-000493 from a sticker, shown enlarged beside it.',
+				},
+				caption: {
+					es: 'El conteo se hace desde el celular, con la cámara.',
+					en: 'Counting is done from the phone, with its camera.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
+				src: '/project-images/assetcontrol/alta-de-activo.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'Celular con el formulario Registrar activo: código del sticker, nombre, precio de compra, categoría y ubicación.',
+					en: 'Phone with the Register asset form: sticker code, name, purchase price, category and location.',
+				},
+				caption: {
+					es: 'Un activo sin registrar se da de alta en medio del conteo.',
+					en: 'An unregistered asset can be added in the middle of a count.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
+				src: '/project-images/assetcontrol/discrepancias.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'Pantalla Discrepancias con dos activos vistos en una ubicación distinta de la registrada y los botones Aplicar y Descartar en cada uno.',
+					en: 'Discrepancies screen with two assets seen in a location other than the registered one, each with Apply and Discard buttons.',
+				},
+				caption: {
+					es: 'Lo que apareció en otro lugar se revisa antes de moverlo.',
+					en: 'Anything seen elsewhere is reviewed before it is moved.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
+				src: '/project-images/assetcontrol/informe-valor-total.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'Valor total registrado de un inventario de ejemplo, 55.480.000 pesos, junto al informe del conteo en PDF y la opción de Excel.',
+					en: 'Total registered value of a sample inventory, 55,480,000 pesos, next to the count report in PDF and the Excel option.',
+				},
+				caption: {
+					es: 'El conteo termina en un informe en PDF o Excel. Cifras simuladas.',
+					en: 'The count ends in a PDF or Excel report. Simulated figures.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
+				src: '/project-images/assetcontrol/historial-de-activo.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'Ficha de un activo con sus datos de identificación y, a la derecha, el historial: movido por el conteo, verificado en otra ubicación y verificado en conteos anteriores.',
+					en: 'Asset record with its identification data and, on the right, its history: moved by the count, verified in another location and verified in earlier counts.',
+				},
+				caption: {
+					es: 'Cada activo conserva su historial de conteos y traslados.',
+					en: 'Each asset keeps its history of counts and moves.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
+				src: '/project-images/assetcontrol/precios-por-rol.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'A la izquierda, el listado del administrador con los precios de compra; a la derecha, el celular de quien cuenta, donde solo aparece el avance del conteo.',
+					en: 'On the left, the administrator’s list with purchase prices; on the right, the phone of the person counting, which only shows count progress.',
+				},
+				caption: {
+					es: 'El administrador ve los precios; quien cuenta, no.',
+					en: 'The administrator sees prices; the person counting does not.',
+				},
+			},
+			{
 				type: 'image',
 				src: '/project-images/assetcontrol/panel-principal.webp',
 				width: 1600,
@@ -769,6 +875,112 @@ export const projects: Project[] = [
 			en: '[ADD: did IPS Salud Integral adopt the system, or does it remain a production demo? If it is in use, how many documents and users it has. What was the outcome of the defence before the jury? In decision 02, why Supabase rather than a custom backend, and which alternative was ruled out]',
 		},
 		media: [
+			{
+				type: 'video',
+				kind: 'cover',
+				src: '/project-images/gestion-documental/video-gestion-documental.mp4',
+				poster: '/project-images/gestion-documental/antes-y-ahora.webp',
+				width: 1920,
+				height: 1080,
+				alt: {
+					es: 'Video del Sistema de Gestión Documental, de un minuto, con música y textos en pantalla. Compara papeles sueltos con carpetas ordenadas por categoría y muestra cómo se guarda y se busca un documento, los permisos por rol, la papelera y el registro de auditoría, con datos simulados.',
+					en: 'A one-minute video of the document management system, with music and on-screen text in Spanish. It compares loose papers with folders sorted by category and shows how a document is stored and found, role permissions, the recycle bin and the audit log, with simulated data.',
+				},
+				caption: {
+					es: 'Antes, en cajas y carpetas. Ahora, cada uno en su lugar. Datos simulados.',
+					en: 'Before, in boxes and folders. Now, each one in its place. Simulated data.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
+				src: '/project-images/gestion-documental/portada.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'Una carpeta abierta de la que salen dos documentos y el panel principal del sistema, junto al título Sistema de Gestión Documental.',
+					en: 'An open folder with two documents and the system dashboard coming out of it, next to the title Sistema de Gestión Documental.',
+				},
+				caption: {
+					es: 'El panel principal, con datos de una institución de ejemplo.',
+					en: 'The dashboard, with data from a sample institution.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
+				src: '/project-images/gestion-documental/guardar.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'Formulario Subir documento con el archivo elegido, el título, la categoría Autorizaciones y las etiquetas EPS y Fisioterapia.',
+					en: 'Upload document form with the chosen file, the title, the Authorisations category and the tags EPS and Physiotherapy.',
+				},
+				caption: {
+					es: 'Cada documento entra con categoría y etiquetas.',
+					en: 'Every document goes in with a category and tags.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
+				src: '/project-images/gestion-documental/buscar.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'Listado de documentos filtrado con la palabra terapia: cuatro resultados con su categoría, autor, tamaño y fecha.',
+					en: 'Document list filtered by the word terapia (therapy): four results with category, author, size and date.',
+				},
+				caption: {
+					es: 'La búsqueda va por título o archivo, con filtros por categoría, etiqueta y fecha.',
+					en: 'Search works by title or file name, with filters by category, tag and date.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
+				src: '/project-images/gestion-documental/permisos.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'El mismo documento visto con dos roles: Facturación tiene el botón Descargar y Auditoría solo puede verlo.',
+					en: 'The same document seen by two roles: Billing has the Download button and Audit can only view it.',
+				},
+				caption: {
+					es: 'Ver y descargar son permisos distintos.',
+					en: 'Viewing and downloading are separate permissions.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
+				src: '/project-images/gestion-documental/auditoria.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'Registro de actividad con la fecha, el usuario, la acción y el documento de cada movimiento, y un sello que dice Registrado.',
+					en: 'Activity log with the date, user, action and document of each event, and a stamp reading Registrado (recorded).',
+				},
+				caption: {
+					es: 'La actividad queda registrada con la persona y la fecha.',
+					en: 'Activity is logged with the person and the date.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
+				src: '/project-images/gestion-documental/tres-capas.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'Tres fichas superpuestas con las capas que revisan un permiso: la pantalla, el servidor y la base de datos.',
+					en: 'Three overlapping cards with the layers that check a permission: the screen, the server and the database.',
+				},
+				caption: {
+					es: 'Cada permiso se revisa en la pantalla, el servidor y la base de datos.',
+					en: 'Each permission is checked on screen, on the server and in the database.',
+				},
+			},
 			{
 				type: 'image',
 				kind: 'cover',
