@@ -504,12 +504,12 @@ export const projects: Project[] = [
 				width: 1920,
 				height: 1080,
 				alt: {
-					es: 'Video de AssetControl, de poco más de un minuto, con música y textos en pantalla. Compara una hoja de cálculo con errores y el inventario por códigos de barras, y muestra el escaneo desde el celular, el alta de un activo, las discrepancias, el informe con el valor total y los permisos por rol, con datos simulados.',
-					en: 'A video of AssetControl, just over a minute long, with music and on-screen text in Spanish. It compares an error-ridden spreadsheet with a barcode inventory, and shows scanning from the phone, registering an asset, discrepancies, the report with the total value and role permissions, with simulated data.',
+					es: 'Video de AssetControl, de menos de un minuto, con música y textos en pantalla. Compara una hoja de cálculo con errores y el inventario por códigos de barras, y muestra el escaneo desde el celular, el alta de un activo, las discrepancias, el informe con el valor total y los permisos por rol. Después presenta a Tavo, el asistente con IA: responde preguntas, prepara un reporte en Excel, propone dos cambios que se confirman por separado y hace lo mismo por WhatsApp. Datos simulados.',
+					en: 'A video of AssetControl, under a minute long, with music and on-screen text in Spanish. It compares an error-ridden spreadsheet with a barcode inventory, and shows scanning from the phone, registering an asset, discrepancies, the report with the total value and role permissions. It then introduces Tavo, the AI assistant: it answers questions, prepares an Excel report, proposes two changes that are confirmed one by one and does the same over WhatsApp. Simulated data.',
 				},
 				caption: {
-					es: 'Antes, todo en Excel. Ahora, con un escaneo. Datos simulados.',
-					en: 'Before, everything in Excel. Now, with a scan. Simulated data.',
+					es: 'Antes, todo en Excel. Ahora, con un escaneo, y con Tavo para preguntar. Datos simulados.',
+					en: 'Before, everything in Excel. Now, with a scan, and with Tavo to ask. Simulated data.',
 				},
 			},
 			{
@@ -600,6 +600,93 @@ export const projects: Project[] = [
 				caption: {
 					es: 'El administrador ve los precios; quien cuenta, no.',
 					en: 'The administrator sees prices; the person counting does not.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
+				src: '/project-images/assetcontrol/tavo-preguntas.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'Chat de Tavo dentro de AssetControl: la pregunta «¿Cuántos activos tenemos?» y la respuesta con el número de activos, el valor total, un daño reportado y dos mantenimientos próximos.',
+					en: 'Tavo’s chat inside AssetControl: the question “How many assets do we have?” and the answer with the number of assets, the total value, one reported damage and two upcoming maintenance tasks.',
+				},
+				caption: {
+					es: 'Tavo, el asistente con IA, responde con los datos de la empresa.',
+					en: 'Tavo, the AI assistant, answers with the company’s data.',
+				},
+			},
+			{
+				type: 'image',
+				src: '/project-images/assetcontrol/tavo-reporte-excel.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'Chat de Tavo con una tarjeta «Lista de activos (Excel, 24)» y los botones Descargar y Descartar.',
+					en: 'Tavo’s chat with a “List of assets (Excel, 24)” card and Download and Discard buttons.',
+				},
+				caption: {
+					es: 'Prepara el reporte en Excel; se descarga con un botón.',
+					en: 'It prepares the Excel report; it downloads with one button.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
+				src: '/project-images/assetcontrol/tavo-confirmar-cambios.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'Chat de Tavo con dos propuestas en tarjetas separadas, enviar a reparación una impresora y programar el mantenimiento mensual de un aire acondicionado, ambas confirmadas.',
+					en: 'Tavo’s chat with two proposals on separate cards, sending a printer to repair and scheduling monthly maintenance for an air conditioner, both confirmed.',
+				},
+				caption: {
+					es: 'Tavo propone los cambios y nada se aplica sin confirmar cada uno.',
+					en: 'Tavo proposes the changes and nothing is applied until each one is confirmed.',
+				},
+			},
+			{
+				type: 'image',
+				kind: 'cover',
+				src: '/project-images/assetcontrol/tavo-whatsapp.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'Celular con un chat de WhatsApp con Tavo: el código de vinculación, una consulta por la bodega, el archivo de activos en Excel y una reparación confirmada con un botón.',
+					en: 'Phone with a WhatsApp chat with Tavo: the linking code, a question about the warehouse, the assets Excel file and a repair confirmed with a button.',
+				},
+				caption: {
+					es: 'También por WhatsApp, después de vincular el número con un código.',
+					en: 'Also over WhatsApp, after linking the number with a code.',
+				},
+			},
+			{
+				type: 'image',
+				src: '/project-images/assetcontrol/tavo-permisos.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'Pantalla de usuarios con una administradora y un contador, junto a tres puntos: usa los permisos de cada persona, nada cambia sin confirmación y la IA no recibe nombres ni correos.',
+					en: 'Users screen with an administrator and a counter, next to three points: it uses each person’s permissions, nothing changes without confirmation and the AI receives no names or emails.',
+				},
+				caption: {
+					es: 'Tavo nunca puede más que quien le habla.',
+					en: 'Tavo can never do more than the person talking to it.',
+				},
+			},
+			{
+				type: 'image',
+				src: '/project-images/assetcontrol/mantenimientos-y-danos.webp',
+				width: 1600,
+				height: 900,
+				alt: {
+					es: 'Pantallas de mantenimientos, con dos activos que vencen en los próximos 30 días, y de daños reportados, con un proyector por atender.',
+					en: 'Maintenance screen, with two assets due in the next 30 days, and reported damage screen, with a projector to attend to.',
+				},
+				caption: {
+					es: 'Mantenimientos programados y daños reportados, cada uno con su seguimiento.',
+					en: 'Scheduled maintenance and reported damage, each with its follow-up.',
 				},
 			},
 			{
